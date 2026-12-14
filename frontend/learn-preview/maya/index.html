@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alex’s maths lesson · Teacher Hub Learn</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./lesson.css">
+</head>
+<body>
+<header><div class="wrap flex">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg></span>Teacher Hub <span>Learn</span></div>
+  <div class="switch" role="group" aria-label="Maya’s appearance">
+   <button id="a" aria-pressed="true">A · Photorealistic</button><button id="b" aria-pressed="false">B · Stylised 3D</button>
+  </div>
+  <div class="user"><b>A</b> Alex</div>
+</div></header>
+<main class="wrap">
+ <section class="heading flex">
+  <div><div class="crumb">GCSE Maths &nbsp; › &nbsp; Percentages</div><h1>Shopping with percentages</h1></div>
+  <div class="progress"><span id="step">Step 1 of 5</span><div id="track"></div></div>
+ </section>
+ <div class="workspace">
+  <section class="board panel">
+   <div class="bar flex">
+    <strong><svg viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v4m-4 1 4-5 4 5"/></svg>Whiteboard</strong>
+    <div class="tools">
+     <button id="pen" aria-pressed="false" title="Draw on board" aria-label="Draw on board"><svg viewBox="0 0 24 24"><path d="m16 4 4 4M4 20l4-1L21 6l-4-4L4 15z"/></svg></button>
+     <button id="undo" title="Undo stroke" aria-label="Undo stroke"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg></button>
+     <button id="clear" title="Clear drawing" aria-label="Clear drawing"><svg viewBox="0 0 24 24"><path d="m3 14 11-11 7 7-10 11H9zM8 9l7 7m-6 5h13"/></svg></button>
+    </div>
+   </div>
+   <div class="page">
+    <h2 id="question">What’s the sale price?</h2>
+    <div id="example">
+     <div class="jacket" role="img" aria-label="Blue jacket with a sale tag"></div>
+     <div class="calc">
+      <div class="price">£80 <span>25% off</span></div>
+      <div class="chunks" id="blocks"><b>£20</b><b>£20</b><b>£20</b><b>£20</b></div>
+      <div class="sum" id="sum">£80 − £20 = <em>?</em></div>
+     </div>
+    </div>
+    <div id="offers" hidden>
+     <div class="shops"><div>Shop A<b>20% off</b>£80 jacket</div><div>Shop B<b>£18 off</b>£80 jacket</div></div>
+     <div id="comparison"></div>
+    </div>
+    <div id="summary" hidden><p>Alex’s explanation</p><blockquote></blockquote><span id="support"></span></div>
+    <canvas id="ink" aria-label="Drawing layer"></canvas>
+   </div>
+  </section>
+  <aside class="panel">
+   <canvas id="face" width="520" height="404" aria-label="Maya, an animated AI tutor"></canvas>
+   <div class="captions">
+    <div class="flex"><strong>Maya <small>AI tutor</small></strong><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div id="status">Ready to start</div><p id="line" aria-live="polite">Hi Alex! Let’s work out what you’ll pay for this jacket.</p>
+   </div>
+  </aside>
+ </div>
+ <div class="controls">
+  <button class="primary" id="play" disabled>Loading Maya…</button>
+  <button id="repeat"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay</button>
+  <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+  <form id="answer"><input id="entry" autocomplete="off" aria-label="Your answer" placeholder="Your answer in pounds" maxlength="360"><button class="primary" type="submit">Check</button></form>
+ </div>
+ <div class="foot flex"><span>Voice preview · Switch A / B while Maya speaks</span><button id="restart">Restart lesson</button></div>
+ <div id="error" role="alert"></div>
+</main>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="./lesson.js"></script>
+</body></html>

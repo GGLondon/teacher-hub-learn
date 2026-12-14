@@ -1,0 +1,78 @@
+.switch,#face{display:none}
+.mode,#phase,#latency{font-size:14px;font-weight:600;color:var(--sky)}
+.mode{display:flex;align-items:center;gap:9px}
+.mode i{width:9px;height:9px;border-radius:50%;background:var(--sky)}
+nav{border-top:1px solid var(--edge);padding:12px 20px}
+#again{background:none;border:0;font-size:14px;color:var(--sky);padding:6px}
+#phase{text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+#scene{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;padding:3cqw 0}
+#example{width:100%}
+.jacket{width:min(100%,33cqw,280px);justify-self:center}
+.calc p,#feedback,#selection{font-size:clamp(16px,2.65cqw,22px);color:#cce0fc}
+#feedback{color:var(--sky);min-height:1.5em;font-weight:600}
+#feedback.correct{color:var(--mint)}
+.workline{display:flex;align-items:center;gap:2cqw;font:600 5cqw "Segoe Print","Segoe UI",sans-serif;white-space:nowrap}
+.calc .workline{margin:3cqw 0 1cqw;font-size:4cqw}
+@keyframes write{from{clip-path:inset(-5px 100% -5px -5px)}to{clip-path:inset(-5px)}}
+.workline>*,.part,.totals p{animation:write .42s ease both;animation-delay:calc(var(--i,0)*.24s)}
+.workline>:nth-child(2),.totals p+p{--i:1}
+.workline>:nth-child(3){--i:2}
+.workline>:nth-child(4){--i:3}
+.workline>:nth-child(5){--i:4}
+.parts,.shops,.totals,#reason{width:min(100%,590px)}
+.parts{display:flex;gap:1cqw;margin-top:2cqw}
+.part{flex:1;border:1px solid #75b8ff;padding:3cqw 0;background:#1a58ab;font-size:clamp(18px,4cqw,32px);font-weight:700;text-align:center;border-radius:10px;transition:transform .24s}
+.part.taken{transform:translateY(-2cqw);background:var(--amber);color:#32220a;text-decoration:line-through}
+.shops{margin:0}
+.shops button{flex:1;flex-direction:column;background:linear-gradient(125deg,#164687,#162b4b);padding:3cqw 1cqw;font-size:clamp(16px,3cqw,22px)}
+.shops button+button{background:linear-gradient(125deg,#135751,#143145)}
+.shops b{margin:0;font-size:clamp(21px,5cqw,38px)}
+.shops span{color:#cce0fc;font-weight:400;font-size:16px}
+.shops [aria-pressed=true],.shops button:hover{box-shadow:inset 0 0 0 3px var(--mint)}
+#scene form{flex:none;flex-wrap:wrap;justify-content:center}
+#scene input{width:4em;font-size:20px;text-align:center;padding:8px}
+.totals p{display:flex;justify-content:space-between;font-size:clamp(16px,3.4cqw,26px);padding:8px 0;border-bottom:1px solid var(--edge)}
+.totals p+p{color:var(--mint)}
+#reason{align-items:stretch;flex-direction:column;gap:8px}
+textarea{border:1px solid #47668d;border-radius:10px;background:#111c2d;padding:10px;font:16px/1.45 "Segoe UI",sans-serif;resize:vertical}
+aside.panel{display:flex;flex-direction:column;align-items:stretch}
+.captions{background:radial-gradient(ellipse at 100% 0%,#24557d,transparent 74%),#152f52;position:relative}
+#latency{font-size:12px;color:var(--mint)}
+#line{height:4.4em;overflow:auto}
+.controls{flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.controls button{min-width:0;padding:8px 12px;font-size:15px}
+#play{min-width:0;flex:1}
+#answer{flex-basis:100%;gap:6px}
+.pad{padding:6px 16px 14px;display:grid;gap:7px;flex:1;grid-template-rows:auto 1fr auto auto}
+.paper{position:relative;align-self:center}
+#paper{display:block;width:100%;touch-action:none;border:1px solid #374e6c;border-radius:10px;cursor:crosshair}
+#water{position:absolute;inset:0;display:grid;place-content:center;color:#a4bad8;pointer-events:none}
+#privacy{padding:0;text-align:center;background:none;font-size:13px}
+.foot{margin-top:6px}
+@media(max-height:805px),(max-width:960px){
+ #latency{position:static}
+ .pad{gap:4px;padding:0 12px 8px}
+ .paper{width:min(100%,294px);justify-self:center}
+ .controls{margin-top:6px}
+ #line{font-size:16px}
+ nav{padding:8px 12px}
+}
+@media(max-width:740px){
+ header .wrap{flex-direction:row;min-height:55px}
+ .heading{flex-direction:column;align-items:start}
+ .page{min-height:330px}
+ .workspace,aside.panel{display:contents}
+ main.wrap{display:flex;flex-direction:column;gap:10px}
+ .heading{margin-bottom:0}
+ .captions,.pad{border-radius:14px;border:1px solid var(--edge)}
+ .pad{background:#151f30}
+ .workline,.calc .workline{font-family:"Segoe UI",sans-serif;font-size:5.5cqw}
+ .calc .workline{font-size:4.6cqw}
+ .calc p{font-size:14px}
+ #scene{gap:18px}
+ #scene form{gap:7px}
+ button{padding:8px 10px;font-size:14px}
+ #again,.mode{font-size:13px}
+ #line{font-size:15px;height:auto;min-height:3em}
+ .controls button{font-size:14px;padding:7px}
+}

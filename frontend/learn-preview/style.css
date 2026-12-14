@@ -1,0 +1,98 @@
+:root{
+  font-family:"Inter","Segoe UI",sans-serif;font-synthesis:none;color-scheme:light;
+  --page:#faf9f6;--surface:#fff;--soft:#f5f5f1;--tint:#eaf1e9;--hover:#ecf0e9;
+  --ink:#1e302c;--muted:#576762;--green:#226450;--line:#dce1db;--control:#a4b7ac;
+  --action:#226450;--action-hover:#194f40;--action-text:#fff;--focus:#14715c;--dot:#64836c;
+  --medal:#f1e0ac;--medal-text:#755118;--retry:#9b7837;
+  color:var(--ink);background:var(--page)
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#151c19;--surface:#202925;--soft:#28332e;--tint:#273c32;--hover:#33453b;
+  --ink:#edf3ed;--muted:#b9c8be;--green:#a3dbb8;--line:#48584e;--control:#788b7d;
+  --action:#a3dbb8;--action-hover:#bde9cd;--action-text:#13271c;--focus:#c5efd5;--dot:#a0c2a9;
+  --medal:#554529;--medal-text:#f6dea3;--retry:#d9b163
+}
+*{box-sizing:border-box}
+body{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
+.shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;width:min(100% - 64px,1280px);margin:0 auto}
+header{height:88px;border-bottom:1px solid var(--line);flex-shrink:0}
+button{transition:background .14s,color .14s}
+.homeButton,.back,.textButton,.pause,footer button{border:0;background:none}
+.homeButton{padding:0}.brand,.brandIcon,.menuButton,footer span,footer button,.subject,.eyebrow,.tutorNote,.primary,.back,.rowEnd,.personRow button{display:inline-flex;align-items:center}
+.brand{gap:12px;font-size:19px;font-weight:650;letter-spacing:-.7px}
+.brandIcon{background:var(--tint);color:var(--green);border-radius:9px;justify-content:center;width:35px;height:35px}
+.brandRule{width:1px;height:21px;background:var(--line)}
+.menuWrap{position:relative}.menuButton{border:1px solid var(--line);border-radius:30px;background:transparent;font-size:14px;font-weight:600;gap:8px;padding:10px 16px}
+.menuButton:hover,.personRow button:hover,.answers button:hover,.row:is(button):hover{background:var(--hover)}
+nav{position:absolute;right:0;top:48px;z-index:2;width:218px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px #24372c13}
+nav small{padding:7px 8px 10px}nav button{background:none;border:0;display:flex;align-items:center;gap:10px;width:100%;padding:10px 8px;border-radius:7px;text-align:left}nav button:hover{background:var(--tint)}
+.themeSwitch{margin-left:auto;width:32px;height:18px;border-radius:12px;border:1px solid var(--control);display:flex;align-items:center;padding:2px}
+.themeSwitch::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--muted)}
+[aria-checked="true"] .themeSwitch{background:var(--action);border-color:var(--action);justify-content:flex-end}
+[aria-checked="true"] .themeSwitch::before{background:var(--action-text)}
+.studentHome{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:clamp(56px,9vh,115px) 22px}
+.subject{font-size:13px;color:var(--green);font-weight:650;padding:7px 13px;gap:8px;border-radius:30px;background:var(--tint)}
+.greeting{margin:29px 0 9px;font-size:16px;color:var(--muted)}
+h1{font-family:"Baskervville",Georgia,serif;font-weight:400;letter-spacing:-.05em;font-size:clamp(48px,6.4vw,88px);line-height:1.05;margin:10px 0 16px;text-wrap:balance}
+.homeIntro,.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);line-height:1.55;text-wrap:pretty}
+.homeIntro{margin:4px auto 27px;max-width:480px}
+.primary{background:var(--action);border:0;color:var(--action-text);gap:15px;padding:15px 23px;border-radius:10px;justify-content:center;font-weight:620}
+.primary:hover{background:var(--action-hover)}
+.tutorNote{gap:8px;margin:24px 0 0;color:var(--muted);font-size:14px}
+footer{margin-top:auto;border-top:1px solid var(--line);min-height:62px;color:var(--muted);font-size:12px;gap:14px}
+footer span,footer button{gap:7px}footer button{font-size:12px;padding:10px 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.panel,.dashboard{width:min(100% - 44px,680px);margin:52px auto 64px}.dashboard{max-width:800px;width:min(100% - 44px,800px)}
+.panel h1,.dashboard h1{font-size:clamp(40px,5.2vw,62px);margin:14px 0}.panel .question{font-size:clamp(33px,4.5vw,54px);line-height:1.15}
+.lead{margin:12px 0 28px}.eyebrow{gap:8px;color:var(--green);font-size:14px;font-weight:600}.back{display:flex;gap:7px;padding:6px 0;margin:0 0 28px;font-size:14px;color:var(--muted)}
+h2{font-size:17px;margin:28px 0 12px}.rows,.answers{display:grid;gap:8px;margin-top:19px}
+.row,.answers button,.personRow button{border:1px solid var(--line);background:var(--surface);border-radius:12px}
+.row,.answers button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:15px;padding:18px}
+small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.5}
+.row small,.unlock strong,.milestone small{margin-top:3px}
+.lockedTask{background:transparent;border-style:dashed;color:var(--muted)}
+.student{justify-content:flex-start}.rowEnd{margin-left:auto;gap:12px;color:var(--muted);font-size:14px}.avatar,.medal{display:grid;place-items:center;border-radius:50%;width:38px;height:38px;background:var(--tint);color:var(--green)}
+.unlock,.milestone{display:flex;align-items:center;gap:14px;border-radius:12px;background:var(--tint);padding:19px;margin:24px 0}
+.unlock strong{display:block}.unlock .primary{margin-left:auto}.detail{text-align:right;font-size:14px}.personRow{display:flex;flex-wrap:wrap;gap:8px}.personRow button{gap:8px;padding:11px 15px}.personRow button[aria-pressed=true]{border-color:var(--green);background:var(--tint)}
+.answers button{font-size:18px}.answers button.tried{border-color:var(--retry)}.hint{padding:16px;background:var(--tint);border-radius:8px;line-height:1.5}
+.textButton,.pause{padding:12px 0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.taskTop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.taskTop .dot,.tutorNote svg{flex-shrink:0}
+.pause{color:var(--muted);font-size:14px;text-align:right;flex:0 0 auto}
+.milestone{background:transparent;border-left:3px solid var(--green);border-radius:0}.withBadge{background:var(--tint);border:0;border-radius:12px}.medal{background:var(--medal);color:var(--medal-text);flex-shrink:0}
+.positive{color:var(--green);line-height:1.5}
+@media(max-width:600px){header,footer{width:calc(100% - 36px)}header{height:67px}.studentHome{padding:42px 18px}.brand{font-size:17px;gap:8px}.tutorNote{font-size:13px}.panel,.dashboard{margin-top:32px}.row{padding:13px;gap:8px}.rowEnd{gap:4px;font-size:12px}.unlock{flex-wrap:wrap}.unlock .primary{margin-left:0}.avatar{width:32px;height:32px}.homeIntro{max-width:350px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.taskHelp{margin:6px 0 10px}
+.helpTrigger,.saveQuestion,.closeChat,.chatPrompts button{background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.helpTrigger,.saveQuestion{display:inline-flex;align-items:center;gap:8px;color:var(--green);padding:10px 14px;font-weight:600}
+.chatPanel{max-width:600px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px;margin-top:12px}
+.chatHeading,.chatForm,.chatPrompts{display:flex;align-items:center;gap:8px}
+.chatHeading{justify-content:space-between}.chatHeading h2{margin:0 0 3px;font-size:19px}
+.closeChat{display:grid;place-items:center;width:36px;height:36px}.chatIntro{color:var(--muted);line-height:1.5}
+.chatLog{max-height:320px;overflow:auto;overscroll-behavior:contain}.chatTurn{display:grid;gap:8px;margin-bottom:16px}
+.chatTurn p,.tutorQuestion p{margin:3px 0;line-height:1.5;overflow-wrap:anywhere}
+.chatQuestion,.chatReply{border-radius:12px;padding:9px 13px;max-width:90%}
+.chatQuestion{justify-self:end;background:var(--tint)}.chatReply{justify-self:start;background:var(--soft)}
+.saveQuestion{justify-self:start;font-size:13px}.saveQuestion:disabled{border-color:transparent;cursor:default}
+.chatPrompts{flex-wrap:wrap}.chatPrompts button{padding:8px 12px;font-size:14px}
+.chatForm{margin:12px 0;align-items:stretch}.chatForm input{color:var(--ink);background:var(--surface);flex:1;min-width:0;border:1px solid var(--control);border-radius:9px;padding:12px;font:inherit}
+.chatForm input:focus-visible{outline:2px solid var(--green)}.chatForm button{padding:12px 16px}.chatForm button:disabled{opacity:.55;cursor:default}
+.tutorQuestion{border-left:3px solid var(--green);padding:12px 16px;background:var(--tint);border-radius:0 9px 9px 0}
+.unitProgress{margin:22px 0;padding:16px 20px;background:var(--tint);border-radius:12px}
+.unitProgress h2,.unitProgress p{margin:0 0 8px}
+.unitProgress progress{display:block;width:100%;height:10px;accent-color:var(--green)}
+.tutorTask{border:1px solid var(--line);background:var(--surface);border-radius:12px}
+.tutorTask .row{border:0;background:transparent}
+.answerHistory,.writingReview,.historyNote{padding:0 18px 16px;overflow-wrap:anywhere}
+.answerHistory summary{cursor:pointer;color:var(--green);font-weight:600}
+.answerHistory li{padding:4px 0}.answerHistory p,.writingReview p{line-height:1.5}
+.typedAnswer,.writingReview label{display:grid;gap:12px;margin:18px 0}
+.typedAnswer label{display:grid;gap:8px}.typedAnswer .primary{justify-self:start}
+.typedAnswer input,.typedAnswer textarea,.writingReview textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;background:var(--surface);color:var(--ink);border:1px solid var(--control);border-radius:8px;padding:10px}
+.typedAnswer input{max-width:14rem}.typedAnswer textarea,.writingReview textarea{resize:vertical}
+.typedAnswer button:disabled,.writingReview button:disabled{opacity:.55;cursor:default}

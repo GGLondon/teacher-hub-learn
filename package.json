@@ -1,0 +1,27 @@
+{
+  "name": "teacher-hub-learn",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:learn": "call \"%npm_node_execpath%\" node_modules/vite/bin/vite.js frontend/learn-preview --base=/learn/ --host 127.0.0.1 --port 5286 --strictPort",
+    "build": "call \"%npm_node_execpath%\" node_modules/vite/bin/vite.js build frontend/learn-preview --base=/learn/ --outDir ../../dist",
+    "voice": "call \"%npm_node_execpath%\" backend/scripts/maya-live.cjs",
+    "laura": "call \"%npm_node_execpath%\" backend/scripts/laura/launch.cjs",
+    "build:laura": "call \"%npm_node_execpath%\" backend/scripts/laura/launch.cjs --build-only",
+    "build:offline": "call \"%npm_node_execpath%\" backend/scripts/bundle-maya.cjs",
+    "test:board": "call \"%npm_node_execpath%\" backend/scripts/check-maya-board.cjs"
+  },
+  "dependencies": {
+    "dotenv": "16.6.1",
+    "lucide-react": "0.294.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "ws": "8.19.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5",
+    "playwright-core": "1.58.2",
+    "rollup": "4.62.2",
+    "vite": "5.4.21"
+  }
+}
