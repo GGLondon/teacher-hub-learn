@@ -15,9 +15,10 @@ console.log('Separate, persistent rehearsal and Thursday budgets passed')
 async function run(){
  const fixture=require('node:http').createServer((req,res)=>{
   const name=req.url==='/'?'index.html':req.url.slice(1)
-  if(!['index.html','lesson.css','live.js','laura.js','face.js','mic.js','a.png','laura-bridge.js'].includes(name)){res.writeHead(404);return res.end()}
+  if(!['index.html','lesson.css','live.js','writing.js','laura.js','face.js','mic.js','a.png','laura-bridge.js'].includes(name)){res.writeHead(404);return res.end()}
   let body=fs.readFileSync(name==='laura-bridge.js'?'tmp/learn-laura/bridge.js':'frontend/learn-preview/maya/'+name)
   if(name==='index.html')body=body.toString().replace('./lesson.js','./live.js')
+  if(name==='laura.js')body=body.toString().replace('const bridge=new BeyondAvatarBridge','window.simulateReturn=()=>heard(performance.now());const bridge=new BeyondAvatarBridge')
   if(name==='laura-bridge.js')body=body.toString().replace('room = new Room(','room = new window.TestRoom(')
   res.writeHead(200,{'Content-Type':{'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'}[path.extname(name)],'Content-Security-Policy':"default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; img-src 'self' data:"})
   res.end(body)
@@ -36,7 +37,7 @@ async function run(){
    window.WebSocket=class{
     constructor(){this.readyState=1;window.mock=this;setTimeout(()=>deliver('ready'),50)}
     close(){this.readyState=3}
-    send(){}
+    send(data){if(typeof data==='string'&&JSON.parse(data).type==='heard')window.timing=JSON.parse(data)}
    }
    window.deliver=type=>mock.onmessage({data:JSON.stringify({type})})
    window.TestRoom=class{
@@ -63,7 +64,19 @@ async function run(){
   assert.equal(await page.evaluate(()=>report.starts),0)
   await page.click('#play')
   await page.waitForFunction(()=>document.querySelector('#play').textContent==='End call')
-  await page.evaluate(()=>{deliver('listening');mock.onmessage({data:new Int16Array(2400).buffer});deliver('audioEnd')})
+  assert.equal(await page.title(),'Laura · Teacher Hub Learn')
+  await page.evaluate(()=>{
+   deliver('listening')
+   mock.onmessage({data:JSON.stringify({type:'thinking',speech:1})})
+   mock.onmessage({data:JSON.stringify({type:'audioFirst',turn:2,speech:1})})
+   mock.onmessage({data:new Int16Array(2400).buffer})
+   deliver('audioEnd')
+   simulateReturn()
+  })
+  const timing=await page.evaluate(()=>window.timing)
+  assert.equal(timing.turn,2)
+  assert.equal(timing.endpointMs,null)
+  assert(timing.replyMs>=0&&timing.avatarMs>=0)
   await page.waitForFunction(()=>report.ended===1)
   assert.deepEqual(await page.evaluate(()=>report),{starts:1,clear:0,bytes:3200,ended:1,topic:'lk.audio_stream'})
   await page.evaluate(()=>{mock.onmessage({data:new Int16Array(2400).buffer})})
@@ -73,6 +86,11 @@ async function run(){
   await page.evaluate(()=>{mock.onmessage({data:new Int16Array(2400).buffer});deliver('audioEnd')})
   await page.waitForFunction(()=>report.bytes===9600||mock.readyState===3)
   assert.equal(await page.evaluate(()=>report.bytes),9600,await page.locator('#error').textContent())
+  await page.evaluate(work=>mock.onmessage({data:JSON.stringify({type:'writing',work})}),require('../writing.cjs').write('write_discount',{price:120,percent:25,stage:'full',method:'fraction'}))
+  await page.waitForSelector('.ink-lines svg')
+  assert.match(await page.locator('.live-work h2').innerText(),/£120/)
+  await page.click('#resumeTask')
+  await page.waitForSelector('#example')
   await page.evaluate(()=>expire())
   assert.equal(await page.locator('#status').textContent(),'Video time limit reached')
   assert.equal(await page.evaluate(()=>mock.readyState),3)

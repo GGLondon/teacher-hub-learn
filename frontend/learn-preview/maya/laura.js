@@ -17,7 +17,7 @@ clock.className='remaining'
 picker.append(balance,clock)
 const standby=document.createElement('div')
 standby.className='standby'
-standby.innerHTML='<div aria-hidden="true">M</div><strong>Maya</strong><span>Laura · Live video</span>'
+standby.innerHTML='<div aria-hidden="true">L</div><strong>Laura</strong><span>Live video</span>'
 camera.after(standby)
 el('face').hidden=true
 let active=null,checked=false
@@ -33,7 +33,7 @@ async function refresh(){
  return info
 }
 export async function init(expired){
- document.title='Maya with Laura · Teacher Hub Learn'
+ document.title='Laura · Teacher Hub Learn'
  document.querySelector('.foot span').textContent='Opening a call uses one slot. OpenAI handles the voice. Beyond Presence and LiveKit deliver video. Local limits only.'
  el('status').textContent='Checking Laura…'
  el('line').textContent='No avatar time is used while this window is idle.'

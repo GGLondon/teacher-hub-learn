@@ -8,7 +8,7 @@ async function verify(){
  if(!avatar||!/\blaura\b/i.test(avatar.name)||avatar.status!=='available')throw Error('Check that Laura is selected and available in Molly.')
  return avatar.name
 }
-if(location.origin==='http://127.0.0.1:5216'){
+if(location.origin==='http://127.0.0.1:5316'){
  contextBridge.exposeInMainWorld('learnLaura',{
   verify,info:()=>ipcRenderer.invoke('learn:budget'),
   prepare:async()=>{

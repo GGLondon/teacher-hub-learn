@@ -59,6 +59,10 @@ em,#comparison,#support{color:var(--mint);font-style:normal}
 #ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ink.draw{touch-action:none;pointer-events:auto;cursor:crosshair}
 #face{display:block;background:#111c2d;width:100%;height:auto}
+#laura,.standby{width:100%;aspect-ratio:520/404;object-fit:cover;display:block;background:#111c2d}
+.standby{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:radial-gradient(ellipse at 65% 85%,#225883,transparent 76%),linear-gradient(120deg,#183b6a,#142947);color:#bbd6f9}
+.standby div{border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:600;width:100px;height:100px;border:1px solid #8dc9ff70;color:#fff;background:#275681;box-shadow:0 0 0 10px #8dc9ff14,0 0 0 22px #8dc9ff0a;margin-bottom:20px}
+.standby strong{font-size:25px;color:white}.slots{padding:6px 14px;font-weight:600;color:#bbd6f9}.remaining{color:#83edc5;font-variant-numeric:tabular-nums;background:#173b38;border-radius:9px;padding:5px 14px}
 .captions{padding:14px 20px 20px}
 .captions .flex{border-bottom:1px solid var(--edge);padding-bottom:12px;margin-bottom:12px}
 .captions strong{font-size:24px}
@@ -83,6 +87,8 @@ input::placeholder{color:#b4c3d9}
 #comparison,#summary{font-size:3cqw}
 blockquote{margin:20px 0;background:#151f30;border-left:4px solid var(--sky);padding:16px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
+.hangup,.hangup:hover{background:#7f293c;border-color:#ca687b}
+#error:not(:empty){color:#ffd5a5;padding:12px 0}
 @media(max-width:960px){.user{display:none}.workspace{gap:12px}.bar{padding:6px 12px}.controls{gap:8px;flex-wrap:wrap}form{flex-basis:100%}.captions{padding:12px}.heading{flex-wrap:wrap}#track i{width:20px}}
 @media(max-width:740px){
 header .wrap{flex-direction:column;padding:10px 0;gap:10px}.brand{font-size:18px}.logo{width:30px;height:30px}
@@ -109,12 +115,21 @@ aside{display:flex;align-items:center}#face{width:36%;aspect-ratio:1/1.12;object
  .foot{margin-top:2px}
  #restart{min-height:36px;padding:6px}
 }
+
+.live-work{gap:12px;overflow-wrap:anywhere}
+.ink-label{color:var(--sky);font-size:14px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.ink-lines{display:flex;flex:1;flex-direction:column;justify-content:center;gap:2cqw;padding:2cqw 0;font:600 clamp(19px,4.7cqw,38px)/1.45 "Segoe Print","Segoe UI",sans-serif}
+.ink-lines>div{padding:1cqw 0 1.5cqw;border-bottom:1px solid #85b5e326}
+.ink-lines>div:first-child{color:var(--sky)}
+.ink-lines>div:last-child:not(:first-child){color:var(--mint)}
+.ink-lines svg{display:block;max-width:100%;height:auto;stroke-width:1.35;stroke-dasharray:1 1}
+.ink-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
 </style>
 </head>
 <body>
 <header><div class="wrap flex">
   <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg></span>Teacher Hub <span>Learn</span></div>
-  <div class="switch" role="group" aria-label="Maya’s appearance">
+  <div class="switch" role="group" aria-label="Laura’s appearance">
    <button id="a" aria-pressed="true">A · Photorealistic</button><button id="b" aria-pressed="false">B · Stylised 3D</button>
   </div>
   <div class="user"><b>A</b> Alex</div>
@@ -153,20 +168,20 @@ aside{display:flex;align-items:center}#face{width:36%;aspect-ratio:1/1.12;object
    </div>
   </section>
   <aside class="panel">
-   <canvas id="face" width="520" height="404" aria-label="Maya, an animated AI tutor"></canvas>
+   <canvas id="face" width="520" height="404" aria-label="Laura, an animated AI tutor"></canvas>
    <div class="captions">
-    <div class="flex"><strong>Maya <small>AI tutor</small></strong><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="flex"><strong>Laura <small>AI tutor</small></strong><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div id="status">Ready to start</div><p id="line" aria-live="polite">Hi Alex! Let’s work out what you’ll pay for this jacket.</p>
    </div>
   </aside>
  </div>
  <div class="controls">
-  <button class="primary" id="play" disabled>Loading Maya…</button>
+  <button class="primary" id="play" disabled>Loading Laura…</button>
   <button id="repeat"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay</button>
   <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
   <form id="answer"><input id="entry" autocomplete="off" aria-label="Your answer" placeholder="Your answer in pounds" maxlength="360"><button class="primary" type="submit">Check</button></form>
  </div>
- <div class="foot flex"><span>Voice preview · Switch A / B while Maya speaks</span><button id="restart">Restart lesson</button></div>
+ <div class="foot flex"><span>Voice preview · Switch A / B while Laura speaks</span><button id="restart">Restart lesson</button></div>
  <div id="error" role="alert"></div>
 </main>
 <audio id="audio" preload="auto"></audio>
@@ -234,29 +249,42 @@ function rig(img,k){
     }
    }
   }
-  if(jaw>.004||round>.01)for(let x=45;x<211;x++){
+  if(jaw>.004||round>.01)for(let x=57;x<198;x++){
    const mid=left+width*.5
-   const sx=x+(x-mid)*round*.26*smooth((83-Math.abs(x-mid))/44)
+   const sx=x+(x-mid)*round*.095*smooth((66-Math.abs(x-mid))/34)
    const u=(sx-mid)/(width*.5)
    const a=clamp((u+1)/2)*8,j=Math.min(7,Math.floor(a))
    const line=seam[j]+(seam[j+1]-seam[j])*(a-j)
    const curve=Math.max(0,1-u*u)
-   const gap=jaw*19*Math.pow(curve,.85)
-   const top=line-gap*.26+round*1.5*curve, bottom=top+gap
-   for(let y=103;y<220;y++){
+   // Keep the corners and jawline stable. Narrow the opening from inside
+   // the lips for rounded sounds instead of stretching the whole cheek.
+   const widthScale=.90-.29*Math.max(0,round)
+   const opening=Math.max(0,1-(u/widthScale)**2)
+   const gap=jaw*13*Math.pow(opening,1.18)
+   const top=line-gap*.29+round*.65*curve, bottom=top+gap
+   for(let y=Math.floor(line-21);y<=line+39;y++){
     const i=4*(x+y*W)
-    const lip=smooth((y-103)/26)*smooth((197-y)/36)
-    if(y<top||y>=bottom){
-     const shift=y<top?(top-line)*smooth((y-103)/(top-103)):((bottom-line)*smooth((220-y)/(220-bottom)) + jaw*4*smooth((y-bottom)/35)*smooth((220-y)/24)*smooth((78-Math.abs(x-mid))/40))
-     sample(i,x+(sx-x)*lip,y-shift)
-    }else{
-     const v=(y-top)/gap
-     const tongue=smooth((v-.58)*3)*curve
-     const tooth=smooth(Math.min(y-top,top+Math.min(gap*.68,5*teeth*curve+.45)-y)*1.7)*smooth((curve-.17)*2.7)
-     const enamel=(.76+.24*curve)*(1-.08*Math.pow(Math.cos((sx-mid)*.32),16))*(.72+.28*smooth((y-top)/2))
-     dst[i]=(53+62*tongue)*(1-tooth)+245*tooth*enamel
-     dst[i+1]=(17+25*tongue)*(1-tooth)+226*tooth*enamel
-     dst[i+2]=(23+30*tongue)*(1-tooth)+212*tooth*enamel
+    const lip=smooth((y-line+20)/14)*smooth((line+31-y)/17)
+    const shift=y+.5<(top+bottom)/2?(top-line)*smooth((y-top+19)/15):
+      (bottom-line)*smooth((line+38-y)/26)
+    sample(i,x+(sx-x)*lip,y-shift)
+    if(y+1>top&&y<bottom&&gap>.05){
+     const alpha=clamp(Math.min(y+1,bottom)-Math.max(y,top))
+     const v=(y+.5-top)/gap
+     const tongue=smooth((v-.49)*2.6)*curve
+     // Upper incisors are anchored to the face, taper towards the canines
+     // and sit in the shadow of the lip. Keep the mouth dark on small sounds.
+     const dx=Math.abs(x-mid+1), arch=dx/26
+     const edge=dx<10.6?dx/10.6:1+(dx-10.6)/7.6
+     const groove=Math.pow(Math.abs(Math.cos(Math.PI*edge)),12)
+     const tip=line+1.8-(sx-mid)*.018-arch*arch*3.7-.96*groove
+     const depth=y+.5-top
+     const tooth=smooth((tip-y+.3)/1.3)*smooth(depth/1.6)*smooth((bottom-y-.3)/2)
+        *smooth((1-arch)*2.6)*smooth(gap/5)*teeth
+     const enamel=(1-.34*groove)*(.65+.35*smooth(depth/3))*(1-.34*arch*arch)
+     dst[i]=dst[i]*(1-alpha)+alpha*((41+66*tongue)*(1-tooth)+202*tooth*enamel)
+     dst[i+1]=dst[i+1]*(1-alpha)+alpha*((12+24*tongue)*(1-tooth)+180*tooth*enamel)
+     dst[i+2]=dst[i+2]*(1-alpha)+alpha*((19+28*tongue)*(1-tooth)+166*tooth*enamel)
     }
    }
   }
@@ -272,17 +300,16 @@ function animate(canvas,images,state){
  let last=-100
  function paint(time){
   requestAnimationFrame(paint)
-  if(time-last<32||document.hidden)return
+  if(time-last<15||document.hidden)return
   last=time
-  const {model,events,ms,playing,paused}=state()
+  const {model,events,ms,playing,paused,livePose}=state()
   const t=paused||reduced.matches?0:time/1000
   const cycle=t%8.2
   const blink=Math.max(0,1-Math.min(Math.abs(cycle-3.14),Math.abs(cycle-7.85))/.135)
-  const pose=speechPose(playing?events:null,ms+24)
-  const nod=playing?Math.sin(t*4.6)*.75+pose[0]*.8:0
+  const pose=livePose||speechPose(playing?events:null,ms+24)
   const face=rigs[model](pose,smooth(blink),t?1.3*smooth((Math.sin(t*1.2)-.6)*3):0)
-  ctx.setTransform(1,0,0,1,260+1.5*Math.sin(t*1.27),202+1.2*Math.sin(t*1.96)+nod)
-  ctx.rotate(.006*Math.sin(t*1.52))
+  ctx.setTransform(1,0,0,1,260+.55*Math.sin(t*.87),202+.45*Math.sin(t*1.26))
+  ctx.rotate(.002*Math.sin(t*.92))
   ctx.drawImage(face,-265,-206,530,412)
  }
  requestAnimationFrame(paint)

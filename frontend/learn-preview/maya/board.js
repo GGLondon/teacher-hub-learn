@@ -1,3 +1,4 @@
+import {makeWriting} from './writing.js'
 const $=id=>document.getElementById(id)
 const views=['jacket','quarters','sale','shops','comparison']
 const titles=['What’s the sale price?','How much is one quarter?','What do you pay?','Which shop is cheaper?','Explain your choice']
@@ -25,13 +26,13 @@ export function makeBoard({ask,notify}){
  document.querySelector('.switch').outerHTML='<div class="mode"><i></i> Voice only</div>'
  $('face').remove()
  document.querySelector('.foot span').textContent='Voice calls send audio and lesson activity to OpenAI and use voice credit. No Laura minutes. Use fictional details.'
- $('line').textContent='Try the board on your own, or start a voice lesson with Maya.'
+ $('line').textContent='Try the board on your own, or start a voice lesson with Laura.'
  $('status').textContent='Mic off'
  const tools=document.querySelector('.tools')
  side.insertAdjacentHTML('beforeend',`<section class="pad">
   <div class="flex"><strong>My working</strong></div>
   <div class="paper"><canvas id="paper" aria-label="Write your calculations here with a mouse, finger or stylus"></canvas><span id="water">Write or draw here</span></div>
-  <button id="share" disabled>Show Maya my working</button>
+  <button id="share" disabled>Show Laura my working</button>
   <small id="privacy">Your notes stay here until you share them.</small>
  </section>`)
  document.querySelector('.pad .flex').append(tools)
@@ -42,6 +43,7 @@ export function makeBoard({ask,notify}){
  <div id="feedback" role="status"></div></div>
  <nav class="flex"><button id="prev">← Back</button><button class="primary" id="next"></button></nav>`
  $('restart').hidden=false
+ const writing=makeWriting(host,()=>go(step))
  $('restart').textContent='Reset board'
  const form=$('answer')
  $('status').insertAdjacentHTML('afterend','<div id="latency"></div>')
@@ -85,6 +87,7 @@ export function makeBoard({ask,notify}){
   $('privacy').textContent='This snapshot was sent for feedback. Later edits stay here.'
  }
  function context(){
+  if(writing.current())return writing.current()
   return prompts[step]+(step===1&&selected>=0?' I selected one £20 block.':'')+
    (step===2&&amount?' My entry is '+amount:'')+(step===3&&shop?' My choice is '+shop+' and difference '+diff:'')
  }
@@ -92,10 +95,10 @@ export function makeBoard({ask,notify}){
   $('feedback').textContent=text
   $('feedback').classList.toggle('correct',ok)
  }
- function cancel(){clearTimeout(timer)}
+ function cancel(){clearTimeout(timer);writing.pause()}
  function go(n,manual=true){
   if(n<0||n>=views.length)return
-  cancel();pointer=null;step=n;previousCue=''
+  cancel();writing.close();pointer=null;step=n;previousCue=''
   $('privacy').textContent='Your notes stay here until you share them.'
   render()
   if(manual)notify(context())
@@ -106,7 +109,7 @@ export function makeBoard({ask,notify}){
    stage.animate([{opacity:.15},{opacity:1}],{duration:400})
   stage.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()})
  }
- $('again').onclick=reveal
+ $('again').onclick=()=>writing.current()?writing.replay():reveal()
  $('prev').onclick=()=>go(step-1)
  $('next').onclick=()=>go(step+1)
  $('restart').onclick=()=>{
@@ -115,6 +118,7 @@ export function makeBoard({ask,notify}){
   go(0)
  }
  $('hint').onclick=()=>{
+  if(writing.current()){writing.hint();if(online)ask(context()+' Give me one hint about this example.');return}
   feedback(hints[step])
   if(online)ask(context()+' Give me one hint, without the answer.')
  }
@@ -193,7 +197,7 @@ export function makeBoard({ask,notify}){
   }
   if(step===4){
    scene.innerHTML=`<div class="totals"><p data-mark="shopA">Shop A <b>£80 − £16 = £64</b></p><p data-mark="shopB">Shop B <b>£80 − £18 = £62</b></p></div>
-    <form id="reason"><label for="why">Why is Shop B better value?</label><textarea rows="2" id="why" maxlength="450" placeholder="I worked out 20% by…"></textarea><button class="primary">${online?'Discuss with Maya':'Finish practice'}</button></form>`
+    <form id="reason"><label for="why">Why is Shop B better value?</label><textarea rows="2" id="why" maxlength="450" placeholder="I worked out 20% by…"></textarea><button class="primary">${online?'Discuss with Laura':'Finish practice'}</button></form>`
    next.hidden=true
    $('why').value=explanation
    $('why').oninput=e=>{explanation=e.target.value;completed=false;$('track').lastElementChild.className='on';feedback('')}
@@ -202,7 +206,7 @@ export function makeBoard({ask,notify}){
     if(!explanation.trim()){feedback('Write a sentence about your method.');return}
     completed=true
     if(online)ask(context()+' My explanation is: '+explanation)
-    feedback(online?'Sent to Maya for feedback.':'Practice complete. Your explanation is here until you reset or close the lesson.',true)
+    feedback(online?'Sent to Laura for feedback.':'Practice complete. Your explanation is here until you reset or close the lesson.',true)
     $('track').lastElementChild.className='done'
    }
   }
@@ -211,20 +215,23 @@ export function makeBoard({ask,notify}){
  render()
  return {
   context,cancel,
+  write(work){cancel();writing.open(work)},
+  finish:writing.finish,
   connection(active,busy){
    online=active;form.hidden=!active
    $('hint').disabled=busy&&!active
    $('share').disabled=!active||!notes[step].length
-   if($('reason'))$('reason').querySelector('button').textContent=active?'Discuss with Maya':'Finish practice'
+   if($('reason'))$('reason').querySelector('button').textContent=active?'Discuss with Laura':'Finish practice'
   },
   timing(label){$('status').title=label;$('latency').textContent=label},
   queue(view,delay){
    cancel()
    const n=views.indexOf(view)
-   if(n<0||n===step)return
+   if(n<0||n===step&&!writing.current())return
    timer=setTimeout(()=>go(n,false),delay)
   },
   cue(line){
+   if(writing.current()){writing.cue(line);return}
    const last=line.toLowerCase().slice(-55)
    const matches=[...last.matchAll(/shop (a|b)\b|quarter|four equal|25%|twenty.five per cent|eighty|£80|subtract|take away|minus/g)]
    const m=matches.at(-1)

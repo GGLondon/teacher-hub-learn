@@ -7,10 +7,10 @@ cls
 echo Teacher Hub Learn - standalone demo
 echo.
 echo 1. Laura - video tutor
-echo 2. Maya - interactive whiteboard
-echo 3. Maya - offline backup
+echo 2. Laura - interactive whiteboard
+echo 3. Laura - offline backup
 echo 4. Jaz - tutor and student pilot
-echo 5. Maya - portrait comparison
+echo 5. Laura - portrait comparison
 echo 6. Exit
 "%SystemRoot%\System32\choice.exe" /c 123456 /n /m "Choose 1-6: "
 if errorlevel 6 exit /b

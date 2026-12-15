@@ -6,9 +6,9 @@ This is the standalone local Learn project. Open this directory as the workspace
 
 Double-click **Start Learn.cmd** in this folder. Use headphones and fictional details. Have option 3 available before the meeting.
 
-1. **Laura video** opens a desktop window. Wait for availability before starting the call. Ask Maya why a quarter equals 25 per cent. Interrupt to ask whether £20 is the saving or the price. Ask to compare the two shops. End the call. The desktop board is the original avatar version.
-2. **Whiteboard** opens http://127.0.0.1:5306/board for Alex. It works locally before you choose Talk to Maya. Try taking away a quarter, entering £60 and comparing the offers. Shop B saves £2 more. This richer board is voice-only. Drawings are shared only via Show Maya my working.
-3. **Offline Maya** opens output/learn-preview/Maya.html with recorded audio and local portraits. No server, account or internet needed.
+1. **Laura video** opens a desktop window. Wait for availability before starting the call. Ask Laura why a quarter equals 25 per cent. Interrupt to ask whether £20 is the saving or the price. Ask to compare the two shops. End the call. Try asking Laura to write out the discount on a £120 jacket.
+2. **Whiteboard** opens http://127.0.0.1:5306/board for Alex. It works locally before you choose Talk to Laura. Try taking away a quarter, entering £60 and comparing the offers. Shop B saves £2 more. This mode uses voice only. Drawings are shared only via Show Laura my working.
+3. **Offline Laura** opens output/learn-preview/Maya.html with recorded audio and local portraits. No server, account or internet needed.
 4. **Jaz** opens http://127.0.0.1:5286/learn/?as=jaz for the college walkthrough. See frontend/learn-preview/HANDOVER.md for Alex, Jaz, Mia and Aya. The separate port gives this copy its own browser progress. Old progress remains on the original browser origin. The pilot and voice demos do not exchange progress.
 5. **Portrait comparison** uses http://127.0.0.1:5306/ for live voice with local portraits.
 

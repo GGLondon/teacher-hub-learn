@@ -109,3 +109,12 @@ aside{display:flex;align-items:center}#face{width:36%;aspect-ratio:1/1.12;object
  .foot{margin-top:2px}
  #restart{min-height:36px;padding:6px}
 }
+
+.live-work{gap:12px;overflow-wrap:anywhere}
+.ink-label{color:var(--sky);font-size:14px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.ink-lines{display:flex;flex:1;flex-direction:column;justify-content:center;gap:2cqw;padding:2cqw 0;font:600 clamp(19px,4.7cqw,38px)/1.45 "Segoe Print","Segoe UI",sans-serif}
+.ink-lines>div{padding:1cqw 0 1.5cqw;border-bottom:1px solid #85b5e326}
+.ink-lines>div:first-child{color:var(--sky)}
+.ink-lines>div:last-child:not(:first-child){color:var(--mint)}
+.ink-lines svg{display:block;max-width:100%;height:auto;stroke-width:1.35;stroke-dasharray:1 1}
+.ink-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}

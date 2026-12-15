@@ -5,12 +5,13 @@ let model='a',strokes=[],drawing=false,call=null,ready=false
 let laura
 const videoMode=!!window.learnLaura
 const voiceOnly=!videoMode&&document.body.classList.contains('voice-board')
-let lesson
+let lesson,videoWriting
 const views=['jacket','quarters','sale','shops','comparison']
 function board(view){
  if(voiceOnly){lesson?.show(view);return}
  const n=views.indexOf(view)
  if(n<0)return
+ videoWriting?.close()
  if($('step').textContent!=='Step '+(n+1)+' of 5'){strokes=[];draw()}
  $('step').textContent='Step '+(n+1)+' of 5'
  $('track').innerHTML=views.map((_,i)=>'<i class="'+(i<n?'done':i===n?'on':'')+'"></i>').join('')
@@ -30,14 +31,14 @@ $('a').onclick=()=>choose('a')
 $('b').onclick=()=>choose('b')
 const tip=document.querySelector('.foot span')
 tip.textContent='Live AI voice · Audio and messages go to OpenAI during a call. Use fictional details. Headphones recommended.'
-entry.placeholder='Ask Maya or type an answer…'
+entry.placeholder='Ask Laura or type an answer…'
 $('answer').querySelector('button').textContent='Send'
 $('line').textContent='Start a live conversation about the £80 jacket, or type a question below.'
 end.hidden=true
 function controls(){
  const c=call
  lesson?.connection(!!c?.ready,!!c)
- play.textContent=c?(c.ready?'End call':'Cancel'):videoMode?'Start video call':'Talk to Maya'
+ play.textContent=c?(c.ready?'End call':'Cancel'):videoMode?'Start video call':'Talk to Laura'
  if(videoMode){
   $('answer').hidden=!c?.ready
   $('hint').hidden=!c?.ready
@@ -63,6 +64,8 @@ function disconnect(c,message='Call ended'){
  controls()
 }
 function stopOutput(c,send=true){
+ c.pendingAudio=null
+ c.endpoint=null
  lesson?.cancel()
  if(c.avatar){
   c.captionQueue=[]
@@ -79,7 +82,16 @@ function stopOutput(c,send=true){
  return ms
 }
 function reportDelay(c,at){
- if(c!==call||!c.turnEnd)return
+ if(c!==call)return
+ if(c.pendingAudio&&c.ws.readyState===1){
+  const {turn,speech,first,endpoint}=c.pendingAudio
+  c.pendingAudio=null
+  c.ws.send(JSON.stringify({type:'heard',turn,speech,
+   endpointMs:endpoint?.last?Math.round(endpoint.stop-endpoint.last):null,
+   replyMs:endpoint?Math.round(first-endpoint.stop):null,
+   avatarMs:Math.max(0,Math.round(at-first))}))
+ }
+ if(!c.turnEnd)return
  const elapsed=at-c.turnEnd
  if(elapsed>0&&elapsed<30000){
   const label='Last reply ≈ '+(elapsed/1000).toFixed(2)+' s'
@@ -134,7 +146,10 @@ function facial(){
  const c=call
  if(!c)return {model,playing:false}
  while(c.captionQueue.length&&c.captionQueue[0].at<=c.ctx.currentTime+.12){
-  const caption=c.captionQueue.shift().text
+  const event=c.captionQueue.shift()
+  if(event.work){lesson.write(event.work);continue}
+  if(event.finish){lesson.finish();continue}
+  const caption=event.text
   $('line').textContent=caption.length>170?'…'+caption.slice(-152).replace(/^\S*\s/,''):caption
   lesson?.cue(caption)
   if(voiceOnly)$('line').scrollTop=$('line').scrollHeight
@@ -142,14 +157,14 @@ function facial(){
  if(voiceOnly){
   const speaking=c.sources.size>0
   $('wave').classList.toggle('live',speaking)
-  const label=!c.ready?'Connecting…':speaking?'Maya · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
+  const label=!c.ready?'Connecting…':speaking?'Laura · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
   if(status.textContent!==label)status.textContent=label
   return
  }
  if(videoMode){
   const speaking=c.avatar?.speaking()
   $('wave').classList.toggle('live',!!speaking)
-  const label=!c.ready?(c.requesting?'Allow microphone access…':'Connecting Laura…'):speaking?'Maya · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
+  const label=!c.ready?(c.requesting?'Allow microphone access…':'Connecting Laura…'):speaking?'Laura · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
   if(status.textContent!==label)status.textContent=label
   return {model,playing:false}
  }
@@ -173,7 +188,7 @@ function facial(){
  }
  const speaking=c.sources.size>0
  $('wave').classList.toggle('live',speaking)
- const label=!c.ready?'Connecting…':speaking?'Maya · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
+ const label=!c.ready?'Connecting…':speaking?'Laura · AI voice':c.thinking?'Thinking…':c.stream?'Listening · Mic on':'Mic off · Type to chat'
  if(status.textContent!==label)status.textContent=label
  return {model,playing:speaking,livePose:c.pose}
 }
@@ -221,7 +236,7 @@ async function start(withMic,text){
  const c=call={ctx,meter,wave:new Float32Array(meter.fftSize),peak:.08,pose:[0,0,0],lastFrame:0,until:0,first:null,sources:new Set(),captionQueue:[]}
  controls();if(!voiceOnly)board('jacket')
  $('error').textContent=''
- $('line').textContent=withMic?'Allow microphone access to chat. You can interrupt Maya at any time.':'Starting a conversation with your microphone off…'
+ $('line').textContent=withMic?'Allow microphone access to chat. You can interrupt Laura at any time.':'Starting a conversation with your microphone off…'
  c.timer=setTimeout(()=>disconnect(c,'Connection timed out · Try again'),videoMode?70000:30000)
  try{
   await ctx.resume()
@@ -254,17 +269,32 @@ async function start(withMic,text){
     c.caption+=m.text
     c.captionQueue.push({at:videoMode?c.ctx.currentTime+.6:c.until,text:c.caption})
    }
-   if(m.type==='audioEnd')c.avatar?.finish()
+   if(m.type==='writing'&&lesson)c.captionQueue.push({at:videoMode?c.ctx.currentTime+.6:c.until,work:m.work})
+   if(m.type==='audioEnd'){
+    c.avatar?.finish()
+    if(lesson)c.captionQueue.push({at:videoMode?c.ctx.currentTime+.6:c.until,finish:true})
+   }
    if(m.type==='board'){
     if(voiceOnly)lesson.queue(m.view,Math.max(0,(c.until-c.ctx.currentTime)*1000))
     else board(m.view)
    }
-   if(m.type==='listening'){stopOutput(c);c.thinking=false;c.turnEnd=0}
-   if(m.type==='thinking'){c.thinking=true;c.turnEnd=c.lastSound||0;c.lastSound=0}
+   if(m.type==='listening'){
+    stopOutput(c);c.thinking=false;c.turnEnd=0
+    if(performance.now()-c.lastSound>1000)c.lastSound=0
+   }
+   if(m.type==='thinking'){
+    c.thinking=true;c.turnEnd=c.lastSound||0;c.lastSound=0
+    c.endpoint={speech:m.speech,last:c.turnEnd,stop:performance.now()}
+   }
+   if(videoMode&&m.type==='audioFirst'){
+    const endpoint=c.endpoint?.speech===m.speech?c.endpoint:null
+    c.pendingAudio={turn:m.turn,speech:m.speech,first:performance.now(),endpoint}
+    c.endpoint=null
+   }
    if(m.type==='done')c.thinking=false
    if(m.type==='error'){
     c.thinking=false
-    $('error').textContent='Maya couldn’t complete that turn. Please ask again.'+(m.code?' ('+m.code+')':'')
+    $('error').textContent='Laura couldn’t complete that turn. Please ask again.'+(m.code?' ('+m.code+')':'')
    }
   }
  }catch(err){
@@ -318,6 +348,13 @@ async function init(){
  }
  board('jacket');controls()
  if(videoMode){
+  const {makeWriting}=await import('./writing.js')
+  videoWriting=makeWriting(document.querySelector('.board'),()=>{
+   videoWriting.close()
+   if(call?.ready)send(call,'I returned to the original £80 exercise. Continue from step '+$('step').textContent+'.')
+  })
+  lesson={connection(){},cancel:videoWriting.pause,write:videoWriting.open,finish:videoWriting.finish,
+   cue:videoWriting.cue,timing(label){tip.textContent=tip.textContent.split(' · Last reply')[0]+' · '+label}}
   laura=await import('./laura.js')
   await laura.init(()=>disconnect(call,'Video time limit reached'))
   ready=true
@@ -329,4 +366,4 @@ async function init(){
  animate($('face'),images,facial)
  ready=true;play.disabled=false
 }
-init().catch(()=>{$('error').textContent='Refresh to reload Maya.'})
+init().catch(()=>{$('error').textContent='Refresh to reload Laura.'})
