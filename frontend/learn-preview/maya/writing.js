@@ -47,7 +47,8 @@ function ink(row,text){
  svg.style.width=x/24*1.35+'em'
  row.append(svg)
 }
-export function makeWriting(host,back){
+import {picture,money} from './percentage.mjs'
+export function makeWriting(host,back,report=()=>{}){
  const page=host.querySelector('.page'),nav=host.querySelector('nav')||host.querySelector('.tools')
  const panel=document.createElement('section')
  panel.className='page live-work'
@@ -57,6 +58,70 @@ export function makeWriting(host,back){
  const lines=panel.querySelector('.ink-lines'),more=panel.querySelector('#moreInk')
  panel.querySelector('#resumeTask').onclick=back
  let work,count=0,timer,paused=false
+ let attempts=0,solved=false
+ const methods={halves:'Halve it twice',money:'Keep or pay?',tens:'Build it from 10%'}
+ const describe=()=>work.method+' · '+work.title+' · step '+work.step+' of '+work.total+'. '+(solved?'Completed correctly.':work.question)
+ function alternative(){
+  const method=work.method==='tens'?(work.percent===25?'halves':'money'):'tens'
+  open(picture({...work,method,step:1}))
+ }
+ function drawPicture(){
+  const w=work
+  lines.innerHTML='<div class="visual"><div class="method"></div><div class="strip"></div><div class="key"></div><form class="try-sum"><label for="tryPrice"></label><div><input id="tryPrice" inputmode="decimal" maxlength="10" placeholder="£"><button class="primary">Check</button></div></form><p role="status"></p></div>'
+  const find=s=>lines.querySelector(s)
+  find('.method').textContent=methods[w.method]+'  ·  '+w.step+' of '+w.total
+  const strip=find('.strip')
+  const cells=w.parts===4?4:2
+  const ratio=w.highlight/w.parts
+  const paired=cells===4&&w.labels.length===2
+  find('.key').classList.toggle('paired',paired)
+  const widths=cells===2?[ratio,1-ratio]:Array(cells).fill(1/cells)
+  strip.setAttribute('aria-hidden','true')
+  widths.forEach((width,i)=>{
+   const piece=document.createElement('span')
+   piece.style.flex=String(width)
+   if(i===0)piece.className='kept'
+   if(width>=.2)piece.textContent=Math.round(100*width)+'%'
+   strip.append(piece)
+  })
+  w.labels.forEach(label=>{
+   const tag=document.createElement('span')
+   tag.textContent=label
+   find('.key').append(tag)
+  })
+  find('label').textContent=w.question
+  const result=find('p'),input=find('input')
+  more.textContent='Try another way'
+  more.disabled=false
+  find('form').onsubmit=e=>{
+   e.preventDefault()
+   const value=input.value.trim().replace(/^£\s*/,'')
+   if(!/^\d+(?:\.\d{1,2})?$/.test(value)){result.textContent='Enter an amount in pounds.';return}
+   const amount=Math.round(Number(value)*100)
+   if(amount!==w.answer){
+    if(++attempts>=2&&w.step!==w.total){
+     alternative()
+     report('[Practice] Two unsuccessful attempts. Already switched to '+describe())
+    }else{
+     result.textContent=w.tip
+     input.select()
+     report('[Practice] '+describe()+' I tried '+money(amount)+'. Give one clue. Keep this diagram.')
+    }
+    return
+   }
+   if(w.step===w.total){
+    solved=true
+    find('form').hidden=true
+    find('.key').lastElementChild.textContent=money(amount)+' to pay'
+    result.textContent='Correct. You save '+money(Math.round(w.price*100)-amount)+' and pay '+money(amount)+'.'
+    more.hidden=true
+   }else{
+    open(picture({...w,step:w.step+1}))
+    find('p').textContent='Yes, '+money(amount)+' is right.'
+   }
+   report('[Practice] Correct answer '+money(amount)+'. Already advanced. '+describe())
+  }
+ }
  function show(){
   if(!work||count>=work.lines.length)return
   const row=document.createElement('div')
@@ -75,16 +140,22 @@ export function makeWriting(host,back){
   page.hidden=nav.hidden=true
   panel.hidden=false
   panel.querySelector('h2').textContent=next.title
-  work=next;count=0;paused=false
+  work=next;count=0;paused=false;attempts=0;solved=false;more.hidden=false
   lines.replaceChildren()
+  if(work.method){drawPicture();return}
   show()
  }
- more.onclick=show
+ more.onclick=()=>{
+  if(!work.method){show();return}
+  alternative()
+  report('[Practice] I asked for a different approach. Already switched to '+describe())
+ }
  return {open,pause,finish,
   close(){pause();work=null;page.hidden=nav.hidden=false;panel.hidden=true},
-  current:()=>work?'Live example: '+work.title+'. Visible working: '+work.lines.slice(0,count).map(l=>l.text).join('; '):'',
+  current:()=>work?.method?describe():work?'Live example: '+work.title+'. Visible working: '+work.lines.slice(0,count).map(l=>l.text).join('; '):'',
   replay(){open(work);finish()},
-  hint(){if(count<work.lines.length)show();else panel.querySelector('h2').textContent=work.title+' · Check each step'},
+  hint(){if(work.method){if(!solved)lines.querySelector('p').textContent=work.tip;return}
+   if(count<work.lines.length)show();else panel.querySelector('h2').textContent=work.title+' · Check each step'},
   cue(line){
    if(paused||!work||count>=work.lines.length)return
    const spoken=line.toLowerCase()

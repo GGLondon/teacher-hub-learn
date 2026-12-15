@@ -109,7 +109,7 @@ function output(c,bytes){
  const src=ctx.createBufferSource()
  src.buffer=buf;src.connect(c.meter)
  const lead=c.detector ? .09 : 0
- const at=Math.max(c.until,ctx.currentTime+.02+lead)
+ const at=Math.max(c.until,ctx.currentTime+(voiceOnly ? .01 : .02)+lead)
  reportDelay(c,performance.now()+1000*(at-ctx.currentTime+(ctx.outputLatency||0)))
  // Read the same PCM just ahead of playback. Cancelling a turn stops both
  // sources immediately, without leaving buffered speech in a delay node.
@@ -260,8 +260,9 @@ async function start(withMic,text){
    if(typeof data!=='string'){output(c,data);return}
    const m=JSON.parse(data)
    if(m.type==='ready'){
-    clearTimeout(c.timer);c.ready=true;c.thinking=true;controls()
-    if(voiceOnly)ws.send(JSON.stringify({type:'begin',text:'[Board] '+lesson.context()+' '+(text||'Please guide me through this step.')}))
+    clearTimeout(c.timer);c.ready=true;c.thinking=false;controls()
+    $('line').textContent=c.stream?'You can speak now.':'Type a message or enable your microphone.'
+    if(voiceOnly)ws.send(JSON.stringify({type:'begin',text:'[Board] Current exercise for later, not a spoken request. '+lesson.context()}))
     else if(text)send(c,text)
    }
    if(m.type==='caption'){
@@ -286,7 +287,7 @@ async function start(withMic,text){
     c.thinking=true;c.turnEnd=c.lastSound||0;c.lastSound=0
     c.endpoint={speech:m.speech,last:c.turnEnd,stop:performance.now()}
    }
-   if(videoMode&&m.type==='audioFirst'){
+   if((videoMode||voiceOnly)&&m.type==='audioFirst'){
     const endpoint=c.endpoint?.speech===m.speech?c.endpoint:null
     c.pendingAudio={turn:m.turn,speech:m.speech,first:performance.now(),endpoint}
     c.endpoint=null
@@ -352,7 +353,7 @@ async function init(){
   videoWriting=makeWriting(document.querySelector('.board'),()=>{
    videoWriting.close()
    if(call?.ready)send(call,'I returned to the original £80 exercise. Continue from step '+$('step').textContent+'.')
-  })
+  },text=>{if(call?.ready)send(call,text)})
   lesson={connection(){},cancel:videoWriting.pause,write:videoWriting.open,finish:videoWriting.finish,
    cue:videoWriting.cue,timing(label){tip.textContent=tip.textContent.split(' · Last reply')[0]+' · '+label}}
   laura=await import('./laura.js')

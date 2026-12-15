@@ -1,4 +1,5 @@
 import {makeWriting} from './writing.js'
+import {picture} from './percentage.mjs'
 const $=id=>document.getElementById(id)
 const views=['jacket','quarters','sale','shops','comparison']
 const titles=['What’s the sale price?','How much is one quarter?','What do you pay?','Which shop is cheaper?','Explain your choice']
@@ -22,6 +23,27 @@ export function makeBoard({ask,notify}){
  let step=0,online=false,selected=-1,amount='',shop='',diff='',explanation='',timer,previousCue='',completed=false
  const notes=views.map(()=>[])
  const host=document.querySelector('.board')
+ // An explicit demo link keeps the standalone board independent. Store only
+ // aggregate practice signals for the current fictional assignment.
+ const demo=location.hash==='#alex'
+ function record(key){
+  if(!demo)return
+  try{
+   const signals=JSON.parse(localStorage.getItem('learn.alex.practice')||'{}')
+   signals[key]=(signals[key]||0)+1
+   localStorage.setItem('learn.alex.practice',JSON.stringify(signals))
+  }catch{}
+ }
+ if(demo){
+  record('opened')
+  const leave=document.createElement('button')
+  leave.textContent='Independent check →'
+  leave.className='primary'
+  leave.onclick=()=>{
+   location.href='/pilot#check'
+  }
+  document.querySelector('.user').replaceWith(leave)
+ }
  const side=document.querySelector('aside')
  document.querySelector('.switch').outerHTML='<div class="mode"><i></i> Voice only</div>'
  $('face').remove()
@@ -43,7 +65,14 @@ export function makeBoard({ask,notify}){
  <div id="feedback" role="status"></div></div>
  <nav class="flex"><button id="prev">← Back</button><button class="primary" id="next"></button></nav>`
  $('restart').hidden=false
- const writing=makeWriting(host,()=>go(step))
+ const writing=makeWriting(host,()=>go(step),ask)
+ let hintCount=0,wrongPrices=0
+ function help(method,reason){
+  record(method)
+  cancel()
+  writing.open(picture({price:80,percent:25,method}))
+  if(online)ask('[Practice] '+reason+' Already switched to '+writing.current())
+ }
  $('restart').textContent='Reset board'
  const form=$('answer')
  $('status').insertAdjacentHTML('afterend','<div id="latency"></div>')
@@ -99,6 +128,7 @@ export function makeBoard({ask,notify}){
  function go(n,manual=true){
   if(n<0||n>=views.length)return
   cancel();writing.close();pointer=null;step=n;previousCue=''
+  hintCount=wrongPrices=0
   $('privacy').textContent='Your notes stay here until you share them.'
   render()
   if(manual)notify(context())
@@ -118,7 +148,9 @@ export function makeBoard({ask,notify}){
   go(0)
  }
  $('hint').onclick=()=>{
+  record('hint')
   if(writing.current()){writing.hint();if(online)ask(context()+' Give me one hint about this example.');return}
+  if(step<=2&&++hintCount>=2){help(step===2?'money':'halves','I need a different hint.');return}
   feedback(hints[step])
   if(online)ask(context()+' Give me one hint, without the answer.')
  }
@@ -169,6 +201,13 @@ export function makeBoard({ask,notify}){
    $('priceForm').onsubmit=e=>{
     e.preventDefault()
     const price=cash(amount),ok=price===60
+    if(Number.isFinite(price))record(ok?'correct':price===20?'saving':'retry')
+    if(ok)wrongPrices=0
+    else if(Number.isFinite(price)&&(price===20||++wrongPrices>=2)){
+     next.disabled=true
+     help('money',price===20?'I confused the £20 saving with the price.':'I tried twice to find the price.')
+     return
+    }
     next.disabled=!ok
     feedback(ok?'Correct. You save £20 and pay £60.':price===20?'£20 is the saving. What’s left to pay?':'Add the three blue blocks to find the sale price.',ok)
     if(online)ask(context()+' I checked my sale price. Respond briefly to my method.')
@@ -215,7 +254,7 @@ export function makeBoard({ask,notify}){
  render()
  return {
   context,cancel,
-  write(work){cancel();writing.open(work)},
+  write(work){if(work.method&&work.step===1)record(work.method);cancel();writing.open(work)},
   finish:writing.finish,
   connection(active,busy){
    online=active;form.hidden=!active

@@ -2,8 +2,9 @@ const fs=require('node:fs')
 const path=require('node:path')
 
 // One append-only local event stream, independent of launcher stdout.
-exports.open=function open(dir,session){
- const stream=fs.createWriteStream(path.join(dir,'laura-diagnostics.jsonl'),{flags:'a'})
+exports.open=function open(dir,session,voiceOnly=false){
+ fs.mkdirSync(dir,{recursive:true})
+ const stream=fs.createWriteStream(path.join(dir,voiceOnly?'laura-voice.jsonl':'laura-diagnostics.jsonl'),{flags:'a'})
  stream.on('error',()=>console.warn('Laura diagnostics unavailable'))
  const seen=new Set()
  function log(event,data){
@@ -16,7 +17,7 @@ exports.open=function open(dir,session){
      !valid(avatarMs)||!(endpointMs===null||valid(endpointMs))||!(replyMs===null||valid(replyMs)))return
   seen.add(turn)
   const totalMs=endpointMs===null||replyMs===null?null:endpointMs+replyMs+avatarMs
-  log('audio.heard',{speech,turn,endpointMs,replyMs,avatarMs,totalMs})
+  log(voiceOnly?'audio.scheduled':'audio.heard',{speech,turn,endpointMs,replyMs,...(voiceOnly?{playbackMs:avatarMs}:{avatarMs}),totalMs})
  }
  return {log,timing,close:done=>stream.end(done)}
 }

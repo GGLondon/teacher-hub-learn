@@ -15,12 +15,12 @@ console.log('Separate, persistent rehearsal and Thursday budgets passed')
 async function run(){
  const fixture=require('node:http').createServer((req,res)=>{
   const name=req.url==='/'?'index.html':req.url.slice(1)
-  if(!['index.html','lesson.css','live.js','writing.js','laura.js','face.js','mic.js','a.png','laura-bridge.js'].includes(name)){res.writeHead(404);return res.end()}
+  if(!['index.html','lesson.css','live.js','writing.js','percentage.mjs','laura.js','face.js','mic.js','a.png','laura-bridge.js'].includes(name)){res.writeHead(404);return res.end()}
   let body=fs.readFileSync(name==='laura-bridge.js'?'tmp/learn-laura/bridge.js':'frontend/learn-preview/maya/'+name)
   if(name==='index.html')body=body.toString().replace('./lesson.js','./live.js')
   if(name==='laura.js')body=body.toString().replace('const bridge=new BeyondAvatarBridge','window.simulateReturn=()=>heard(performance.now());const bridge=new BeyondAvatarBridge')
   if(name==='laura-bridge.js')body=body.toString().replace('room = new Room(','room = new window.TestRoom(')
-  res.writeHead(200,{'Content-Type':{'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'}[path.extname(name)],'Content-Security-Policy':"default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; img-src 'self' data:"})
+  res.writeHead(200,{'Content-Type':{'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png'}[path.extname(name)],'Content-Security-Policy':"default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; img-src 'self' data:"})
   res.end(body)
  })
  assert(fs.readFileSync('tmp/learn-laura/bridge.js','utf8').includes('room = new Room('))

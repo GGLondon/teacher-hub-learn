@@ -1,11 +1,14 @@
 const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false})
 const writingTools=[
+ {type:'function',name:'teach_percentage',description:'Change teaching approach when Alex is unsure, makes an error or asks for a different explanation. Show one interactive step. Use halves for 25%, money for saving vs paying, tens for multiples of 5%. Start at step 1. Use next step only after a correct answer. Prices must be multiples of £0.20.',
+  parameters:object({price:{type:'number'},percent:{type:'integer'},method:{type:'string',enum:['halves','money','tens']},step:{type:'integer'}})},
  {type:'function',name:'write_discount',description:'Write a jacket discount on the live board. Use saving to leave the final subtraction for Alex. Use full for a worked solution. Use fraction for 25%, 50% or 10% and percent for a different method.',
   parameters:object({price:{type:'number',description:'Original price in pounds'},percent:{type:'number',description:'Discount in percent, e.g. 25'},method:{type:'string',enum:['fraction','percent']},stage:{type:'string',enum:['saving','full']}})},
  {type:'function',name:'write_math',description:'Write other maths or a different method. Supply one to four short lines. Each cue is a distinctive word you will say at the start of that line. Use plain maths symbols, no LaTeX.',
   parameters:object({title:{type:'string'},lines:{type:'array',items:object({cue:{type:'string'},text:{type:'string'}})}})}
 ]
 function write(name,args){
+ if(name==='teach_percentage')return require('../../frontend/learn-preview/maya/percentage.mjs').picture(args)
  if(name==='write_math'){
   const {title,lines}=args
   const short=(v,n)=>typeof v==='string'&&v.trim()&&v.length<=n

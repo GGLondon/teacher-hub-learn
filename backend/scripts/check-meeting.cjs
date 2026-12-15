@@ -1,0 +1,66 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+async function test(){
+ const browser=await chromium.launch({channel:'msedge'})
+ try{
+ const p=await browser.newPage({viewport:{width:1366,height:768}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(5000)
+ await p.addInitScript(()=>{
+   window.WebSocket=class{constructor(){throw Error('No live connections during checks')}}
+   navigator.mediaDevices.getUserMedia=async()=>{throw Error('No mic during checks')}
+ })
+ const press=name=>p.getByRole('button',{name,exact:true}).first().click()
+ const see=t=>p.getByText(t).first().waitFor()
+ const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
+ await p.goto('http://127.0.0.1:5306/pilot')
+ await p.waitForSelector('.hero')
+ await p.screenshot({path:'tmp/meeting-home.png'})
+ await press('Subjects')
+ await p.fill('input','Maths')
+ await see('Percentage discounts')
+ await press('Weekly plan')
+ await press('Edit')
+ await p.locator('.fields select').last().selectOption('25')
+ await press('Assign to Alex')
+ await press('View as Alex')
+ await press('Open whiteboard')
+ for(const s of ['#next','.part:nth-child(2)','#next'])await p.click(s)
+ await p.fill('#cost','20')
+ await p.click('#priceForm button')
+ for(const n of ['20','60']){
+   await p.fill('#tryPrice',n)
+   await p.click('.try-sum button')
+ }
+ await p.getByRole('button',{name:/Independent check/}).click()
+ await p.fill('input','51')
+ await p.fill('textarea','Half of 68 is 34. Half again is 17 so I take 17 off 68.')
+ await press('Send to Jaz')
+ await press('Switch to Jaz’s report')
+ await see(/entered the £20 saving/)
+ await see(/£51/)
+ await p.locator('textarea').first().fill('Check retention on Friday.')
+ await press('Mark as reviewed')
+ await p.reload()
+ await see(/Reviewed by Jaz/)
+ const pdf=await p.pdf({format:'A4'})
+ console.log('PDF pages',pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length)
+ await p.setViewportSize({width:390,height:844})
+ await fit()
+ await press('Reset demo')
+ await press('Yes, reset')
+ await see('View as Alex')
+ await p.screenshot({path:'tmp/meeting-phone.png'})
+ for(const n of ['Subjects','Weekly plan','Report','Overview','View as Alex','Open whiteboard']){
+  await press(n)
+  await fit()
+ }
+ await p.getByRole('button',{name:/Independent check/}).click()
+ await see('Send to Jaz')
+ await fit()
+ assert.deepEqual(errors,[])
+ console.log('Meeting preview passed')
+ }finally{await browser.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})

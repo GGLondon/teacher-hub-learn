@@ -118,3 +118,15 @@ aside{display:flex;align-items:center}#face{width:36%;aspect-ratio:1/1.12;object
 .ink-lines>div:last-child:not(:first-child){color:var(--mint)}
 .ink-lines svg{display:block;max-width:100%;height:auto;stroke-width:1.35;stroke-dasharray:1 1}
 .ink-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.ink-lines>.visual{font:600 clamp(16px,3cqw,23px)/1.4 "Segoe UI",sans-serif}
+.method{font-size:clamp(14px,2.4cqw,18px)}
+.strip,.key,.try-sum>div{display:flex;gap:5px}
+.strip{margin:2cqw 0 6px}
+.strip span{display:grid;place-items:center;border-radius:8px;background:#235bb4;color:white;min-height:clamp(56px,11cqw,90px);animation:write .55s ease}
+.strip .kept{background:var(--mint);color:#102537}
+.key{justify-content:space-between;color:#cbe3ff;font-size:clamp(14px,2.65cqw,20px)}
+.key span:first-child,.visual p{color:var(--mint)}
+.key.paired span{flex:1;text-align:center;color:var(--sky);border:2px solid #6386b4;border-top:0;border-radius:0 0 9px 9px}
+.try-sum{display:grid;gap:12px;margin-top:4cqw;color:var(--ink)}
+.try-sum input{max-width:145px;font-size:19px}
+.visual p{margin-top:12px;min-height:1.5em;font-size:clamp(15px,2.5cqw,18px)}
