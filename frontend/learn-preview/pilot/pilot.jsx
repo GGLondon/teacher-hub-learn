@@ -1,3 +1,5 @@
+import {theme,menuDefault,toggleMenu} from '../maya/shell.js'
+import {Sun,Moon,Menu,PanelLeft,ArrowLeftRight} from 'lucide-react'
 import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {GraduationCap,CalendarDays,Library,ClipboardList,Home,ArrowRight,ChevronRight,Clock,Check,Printer,Search,RotateCcw,AlertCircle,Calculator,BookOpen,FlaskConical,Leaf,Monitor,Briefcase,Play,Pencil,User,MessageCircle,CheckCircle2} from 'lucide-react'
@@ -42,13 +44,13 @@ const action=(label,fn,cls='')=><button className={cls} onClick={fn}>{label}<Arr
 const views=[['home','Overview',Home],['library','Subjects',Library],['plan','Weekly plan',CalendarDays],['report','Report',ClipboardList]]
 function App(){
  const [db,set]=useState(()=>read(key,initial))
- const [page,view]=useState(()=>['check','report','student','plan','library','meeting'].includes(location.hash.slice(1))?location.hash.slice(1):'home')
+ const [page,view]=useState(()=>['check','report','student','progress','timetable','plan','library','meeting'].includes(location.hash.slice(1))?location.hash.slice(1):'home')
  const [search,filter]=useState(''),[edit,change]=useState(null),[reset,confirm]=useState(false)
  const [answer,choose]=useState(''),[why,explain]=useState(''),[shown,reveal]=useState(false),[error,warn]=useState('')
  const current=db.plan.find(p=>p.id===db.current)||db.plan[0],s=subjects[current.subject],result=db.reports[current.id]
  const signals=read(practice,{})
  const save=patch=>{const next={...db,...patch};localStorage.setItem(key,JSON.stringify(next));set(next)}
- const go=where=>{view(where);change(null);filter('');choose('');explain('');reveal(false);warn('');confirm(false);history.replaceState(null,'','#'+where);window.scrollTo(0,0)}
+ const go=where=>{if(innerWidth<=760)setOpen(false);view(where);change(null);filter('');choose('');explain('');reveal(false);warn('');confirm(false);history.replaceState(null,'','#'+where);window.scrollTo(0,0)}
  const select=(p,where)=>{save({current:p.id});go(where)}
  const schedule=(i,p)=>{go('plan');change(p||{subject:i,day:4,time:'11:00',minutes:20,goal:subjects[i].goal})}
  const start=()=>{localStorage.removeItem(practice);location.href='/board#alex'}
@@ -85,16 +87,53 @@ function App(){
   save({reports:{...db.reports,[current.id]:record}})
   go('finished')
  }
- const student=['student','check','finished'].includes(page)
- return <><header><div className="wrap bar"><button className="brand" onClick={()=>go('home')}><span><GraduationCap/></span>Teacher Hub <b>Learn</b></button>
- {!student&&<nav>{views.map(([id,label,Icon])=><button key={id} aria-current={page===id?'page':undefined} onClick={()=>go(id)}><Icon size={17}/>{label}</button>)}</nav>}
- <button className="user" onClick={()=>go(student?'home':'student')}><b>{student?'A':'J'}</b>{student?'Alex · Exit preview':'Jaz · Tutor'}</button></div></header>
- <main className="wrap">
- <div className="meta"><span>Learning Centre  /  {student?'Student preview':'Tutor workspace'}</span><span>Fictional pilot · Local demo</span></div>
+ const student=['student','check','finished','timetable','progress'].includes(page)
+ const role=student?'alex':'jaz'
+ const [open,setOpen]=useState(()=>menuDefault(role))
+ const [light,setLight]=useState(()=>document.documentElement.classList.contains('light'))
+ const welcome=page==='student'&&!result&&current.subject===0
+ React.useLayoutEffect(()=>{
+  document.body.classList.add('shell')
+  setOpen(menuDefault(role))
+ },[role])
+ React.useLayoutEffect(()=>{
+  toggleMenu(open,role)
+  const escape=e=>{if(e.key==='Escape')setOpen(false)}
+  window.addEventListener('keydown',escape)
+  return ()=>window.removeEventListener('keydown',escape)
+ },[open])
+ const toggle=()=>setOpen(!open)
+ const links=student?[['student','Home',Home],['timetable','My timetable',CalendarDays],['progress','My progress',ClipboardList]]:views
+ return <>
+ <div className="shade" onClick={()=>setOpen(false)}/>
+ <nav className="rail" aria-label="Learn">
+ <button className="railLogo" title="Teacher Hub Learn" onClick={()=>go(links[0][0])}><GraduationCap/><span>Teacher Hub <b>Learn</b></span></button>
+ <button title="Toggle menu" aria-label="Toggle menu" aria-expanded={open} onClick={toggle}><PanelLeft/><span>Collapse menu</span></button>
+ <button title="Meet Laura" aria-label="Meet Laura" onClick={()=>location.assign('/board#meet')}><MessageCircle/><span>Meet Laura</span></button>
+ {links.map(([id,label,Icon])=><button key={id} title={label} aria-label={label} aria-current={page===id?'page':undefined} onClick={()=>go(id)}><Icon/><span>{label}</span></button>)}
+ <button className="last" title="Switch view" onClick={()=>go(student?'home':'student')}><ArrowLeftRight/><span>Switch view</span></button>
+ </nav>
+ <header><div className="wrap bar">
+ <button className="iconButton burger" aria-label="Open menu" aria-expanded={open} onClick={toggle}><Menu/></button>
+ <button className="brand" onClick={()=>go(links[0][0])}>{student?<>Teacher Hub <b>Learn</b></>:'Tutor workspace'}</button>
+ <button className="iconButton" title={light?'Use dark mode':'Use light mode'} onClick={()=>{theme(!light);setLight(!light)}}>{light?<Moon/>:<Sun/>}</button>
+ <button className="user" title={student?'Exit preview':'Preview as Alex'} onClick={()=>go(student?'home':'student')}><b>{student?'A':'J'}</b>{student?'Alex':'Jaz'}</button></div></header>
+ <main className={'wrap '+(page==='home'?'overview':'')}>
+ {welcome&&<div className="welcome"><div><h1>Good morning, Alex</h1><p>Ready to pick up where we left off?</p></div>
+ <div className="portrait" role="img" aria-label="Laura, AI tutor"><span><b>Laura</b> · AI tutor</span></div>
+ <div><small>GCSE Maths　 ·　 {current.minutes} minutes</small><h2>{s.topic}</h2></div>
+ {action('Let’s begin',start,'primary')}
+ <details><summary>About this lesson</summary><p>{current.goal}</p><p>Explore the £80 jacket, then choose Independent check to answer on your own. This ends any voice call. Voice is optional and uses OpenAI credit. Use fictional details only.</p></details></div>}
+ {page==='timetable'&&<>{heading('14–18 December','My timetable','Choose a lesson to start or see your answer.')}
+ <div className="stack">{sorted.map(p=><button className="row" key={p.id} onClick={()=>select(p,'student')}><Tile s={subjects[p.subject]}/><div className="grow"><small>{when(p)}</small>{subjects[p.subject].topic}</div>{db.reports[p.id]?<CheckCircle2 className="mint"/>:<ChevronRight/>}</button>)}</div></>}
+ {page==='progress'&&<>{heading('14–18 December','My progress','Your independent checks this week.')}{summary}{sorted.map(p=><section key={p.id}><h3>{subjects[p.subject].topic}</h3><p>{db.reports[p.id]?.why||'No answer submitted yet.'}</p></section>)}</>}
  {page==='home'&&<>
- {heading('Thursday 17 December 2026','Good morning, Jaz','Alex’s learning plan for the week of 14–18 December.')}
- <div className="columns"><div>{intro}<div className="sectionTitle"><h2>This week’s lessons</h2><button className="link" onClick={()=>go('library')}>+ Add lesson</button></div>{sessionList}</div>
- <aside>{summary}{support}{profile}</aside></div></>}
+ {heading('Thursday 17 December 2026','Good morning, Jaz',db.plan.length+' lessons planned for Alex this week · Local demo')}
+ {intro}
+ <h3>Needs your attention</h3>
+ {support}
+ <details><summary>This week’s lessons</summary>{sessionList}<button className="link" onClick={()=>go('library')}>+ Add lesson</button></details>
+ <details><summary>Alex’s learning profile and weekly progress</summary>{summary}{profile}</details></>}
  {page==='library'&&<>
  {heading('Curriculum library','Choose a subject','Three sample lessons are ready to assign. The other subjects illustrate possible future coverage.')}
  <label className="search"><Search size={19}/><input placeholder="Search subjects or topics" aria-label="Search subjects or topics" value={search} onChange={e=>filter(e.target.value)}/></label>
@@ -109,14 +148,10 @@ function App(){
  {edit.subject===0&&<><small>Suggested approach for Alex</small><p>Start with the £80 jacket. If Alex confuses the saving with the price, show both amounts side by side. Use his confidence with halves to find a quarter.</p></>}
  <small>Independent check</small><p>{subjects[edit.subject].question}</p>
  <p role="alert">{error}</p><div className="actions"><button className="primary">Assign to Alex</button><button type="button" onClick={()=>go('plan')}>Cancel</button></div></form></section>:<>{sessionList}<button className="primary" onClick={()=>go('library')}>+ Add a lesson</button></>}</div><aside>{profile}{summary}</aside></div></>}
- {page==='student'&&<>
+ {page==='student'&&!welcome&&<>
  {heading(s.name+' · '+when(current),'Welcome back, Alex',current.goal)}
  <div className="columns"><section><div className="flex"><Tile s={s}/><h2>{s.topic}</h2></div>
- {result?<><p>You’ve already sent this answer to Jaz.</p><blockquote>{result.answer} — {result.why}</blockquote></>:current.subject===0?<><p>Explore a discount on an £80 jacket. You can work quietly or talk to Laura. Take as long as you need.</p>
- <div className="equation"><span>£80</span><b>25% off</b></div>
- <p>When you’re ready, choose <strong>Independent check</strong> on the board. This ends the voice call.</p>
- {action('Open whiteboard',start,'primary')}<p className="fine">Voice is optional and uses OpenAI credit. Use fictional details. No video minutes.</p></>:<>
- <h2>{s.example}</h2>{!shown?<button onClick={()=>reveal(true)}>Explore the example</button>:<><p>{s.clue}</p>{action('Independent check',()=>go('check'),'primary')}</>}</>}
+ {result?<><p>You’ve already sent this answer to Jaz.</p><blockquote>{result.answer} — {result.why}</blockquote></>:<><h2>{s.example}</h2>{!shown?<button onClick={()=>reveal(true)}>Explore the example</button>:<><p>{s.clue}</p>{action('Independent check',()=>go('check'),'primary')}</>}</>}
  </section><aside><section><h2>Today’s steps</h2><p>01 · Explore an example</p><p>02 · Try a question on your own</p><p>03 · Explain your thinking to Jaz</p></section></aside></div></>}
  {page==='check'&&!result&&<>
  {heading(s.name+' · Your turn','Try it on your own','Laura is off for this question. Jaz will see your answer and how you worked it out.')}
@@ -127,8 +162,8 @@ function App(){
  {(page==='finished'||page==='check')&&result&&<section className="narrow"><CheckCircle2 className="mint" size={44}/><h1>Thanks, Alex</h1><p>Jaz can now review your answer and explanation in this demo.</p>{action('Switch to Jaz’s report',()=>go('report'),'primary')}</section>}
  {page==='report'&&<Report {...{db,save,result,current,s,select,go}}/>}
  {page==='meeting'&&<Discussion/>}
- <footer><button className="link" onClick={()=>go('meeting')}><MessageCircle size={16}/>Council discussion</button>
- {reset?<div className="actions">Clear this demo’s plan and answers?<button onClick={()=>{localStorage.removeItem(practice);save(initial);go('home')}}>Yes, reset</button><button onClick={()=>confirm(false)}>Cancel</button></div>:<button className="link" onClick={()=>confirm(true)}><RotateCcw size={15}/>Reset demo</button>}</footer>
+ {!student&&<footer><button className="link" onClick={()=>go('meeting')}><MessageCircle size={16}/>Council discussion</button>
+ {reset?<div className="actions">Clear this demo’s plan and answers?<button onClick={()=>{localStorage.removeItem(practice);save(initial);go('home')}}>Yes, reset</button><button onClick={()=>confirm(false)}>Cancel</button></div>:<button className="link" onClick={()=>confirm(true)}><RotateCcw size={15}/>Reset demo</button>}</footer>}
  </main></>
 }
 

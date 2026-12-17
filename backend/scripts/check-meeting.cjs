@@ -17,6 +17,8 @@ async function test(){
  await p.goto('http://127.0.0.1:5306/pilot')
  await p.waitForSelector('.hero')
  await p.screenshot({path:'tmp/meeting-home.png'})
+ await press('Use light mode')
+ await press('Toggle menu')
  await press('Subjects')
  await p.fill('input','Maths')
  await see('Percentage discounts')
@@ -25,9 +27,10 @@ async function test(){
  await p.locator('.fields select').last().selectOption('25')
  await press('Assign to Alex')
  await press('View as Alex')
- await press('Open whiteboard')
+ await press('Let’s begin')
  for(const s of ['#next','.part:nth-child(2)','#next'])await p.click(s)
  await p.fill('#cost','20')
+ assert(await p.locator('html.light').count())
  await p.click('#priceForm button')
  for(const n of ['20','60']){
    await p.fill('#tryPrice',n)
@@ -52,7 +55,8 @@ async function test(){
  await press('Yes, reset')
  await see('View as Alex')
  await p.screenshot({path:'tmp/meeting-phone.png'})
- for(const n of ['Subjects','Weekly plan','Report','Overview','View as Alex','Open whiteboard']){
+ for(const n of ['Subjects','Weekly plan','Report','Overview','View as Alex','Let’s begin']){
+  if(['Subjects','Weekly plan','Report','Overview'].includes(n))await press('Open menu')
   await press(n)
   await fit()
  }

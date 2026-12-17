@@ -159,6 +159,7 @@ export function makeBoard({ask,notify}){
   return `<button type="button" aria-label="Quarter ${i+1}, £20" aria-pressed="${active}" style="--i:${i}" class="part ${active?'taken':''}" data-index="${i}">£20</button>`
  }
  function render(){
+  host.querySelector('.spoken-question')?.remove()
   $('step').textContent='Step '+(step+1)+' of 5'
   $('track').innerHTML=views.map((_,i)=>'<i class="'+(i<step||completed&&step===4?'done':i===step?'on':'')+'"></i>').join('')
   $('phase').textContent=labels[step]

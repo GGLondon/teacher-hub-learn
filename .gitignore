@@ -4,3 +4,6 @@ dist/
 .env*
 *.log
 references/
+.vercel/
+supabase/.temp/
+supabase/.branches/

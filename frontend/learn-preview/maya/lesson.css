@@ -130,3 +130,138 @@ aside{display:flex;align-items:center}#face{width:36%;aspect-ratio:1/1.12;object
 .try-sum{display:grid;gap:12px;margin-top:4cqw;color:var(--ink)}
 .try-sum input{max-width:145px;font-size:19px}
 .visual p{margin-top:12px;min-height:1.5em;font-size:clamp(15px,2.5cqw,18px)}
+
+/* The classroom keeps one media element mounted through both layouts. */
+.classroom .brand{font-size:17px;letter-spacing:-.3px;margin-right:auto}
+.classroom header .wrap{min-height:64px;flex-direction:row}
+.classroom .heading{margin:14px 0}
+.classroom .heading h1,.classroom .mode,.classroom:not(.lobby) .greeting{display:none}
+.classroom .workspace{grid-template-columns:minmax(0,1fr) clamp(275px,24vw,350px);gap:18px}
+.classroom .workspace aside{background:transparent;border:none;overflow:visible}
+.classroom .board,.classroom .pad,.classroom .captions{background:var(--surface)}
+.classroom .board{min-height:460px}
+.classroom .page{padding:3cqw 4cqw}
+.classroom .portrait,.classroom #laura,.classroom .standby{width:min(100%,215px);align-self:end;margin-left:auto;border-radius:17px}
+.classroom .captions,.classroom .pad{border-radius:15px;border:1px solid var(--edge);padding:10px 14px;margin-top:10px}
+.classroom .captions strong{font-size:17px}
+.classroom #line{font-size:15px;min-height:0;height:auto;max-height:5.8em;overflow:auto}
+.classroom .pad{display:grid;grid-template-rows:auto 1fr auto auto;gap:4px}
+.classroom .pad strong{font-size:16px}
+.classroom .paper{width:min(100%,224px);justify-self:center}
+.classroom .controls{justify-content:center;flex-wrap:wrap}
+.classroom .standby{background:#142137 url('./laura.jpg') center / cover no-repeat;aspect-ratio:1.26;justify-content:flex-end;padding:10px}
+.classroom .standby>*{display:none}
+.classroom .standby:after{content:'Laura · Video off';color:white;background:#09162ad9;border-radius:20px;padding:5px 12px;font-size:13px}
+.lobby .heading,.lobby .board{display:none}
+.lobby .workspace{display:block;max-width:460px;margin:auto}
+.lobby .greeting{text-align:center;margin:22px auto 16px}
+.lobby .greeting p{color:var(--muted);margin-top:6px}
+.lobby #laura,.lobby .standby{width:min(100%,48vh,430px);margin:auto}
+.lobby .captions{margin-top:8px;padding:10px 16px}
+.lobby .controls{max-width:640px;margin:12px auto}
+.lobby .controls form{flex-basis:100%}
+.lobby .begin{background:#195cbc}
+.light .classroom .page{background:radial-gradient(#d8e3f2 .9px,transparent 1px) center/21px 21px,white}
+.light .classroom :is(.progress,.foot,.tools button:not([aria-pressed=true]),#restart,.slots,.key,.calc p,#selection,#privacy){color:var(--muted)}
+.light .classroom :is(input,textarea,.switch){background:white;color:var(--text);border-color:#a7bad4}
+.light .classroom input::placeholder{color:#5b6d87}
+.light .classroom button:not(.primary,.part,.shops button,.rail button,.iconButton,[aria-pressed=true],#again,#restart){background:#edf4ff;color:#164178;border-color:#b6cbe8}
+.light .classroom :is(.part:not(.taken),.shops button,.shops div,.chunks b,.user b){color:white}
+.light .classroom :is(.strip .kept,.part.taken){color:#132a42;background:#83edc5}
+.light .classroom .chunks b:last-child{color:#241904}
+.light .classroom #error{color:#913d1c}
+.light .classroom .jacket{clip-path:none;mask-image:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20186%20190%22%20class%3D%22jacket%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%221%22%20y2%3D%22.5%22%3E%3Cstop%20stop-color%3D%22%23103c99%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23388dfb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231642a2%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2293%22%20cy%3D%22173%22%20rx%3D%2276%22%20ry%3D%228%22%20fill%3D%22%23092047%22%20opacity%3D%22.18%22%2F%3E%3Cg%20stroke%3D%22%23143c88%22%20stroke-width%3D%222%22%20fill%3D%22url(%23p)%22%3E%3Cpath%20d%3D%22M61%2039Q55%207%2091%206Q130%206%20125%2039L150%2053L176%20144L151%20153L134%20102V170H51V102L34%20153L10%20144L35%2053Z%22%2F%3E%3Cpath%20d%3D%22M51%20102L50%2056M134%20102L136%2056M51%2077H135M51%20103H135M51%20129H135M51%20154H135M28%2077L50%2084M158%2077L135%2084M20%20105L44%20113M166%20105L141%20113M14%20133L37%20141M172%20133L149%20141%22%2F%3E%3Cpath%20fill%3D%22%230b2554%22%20d%3D%22M63%2038Q92%2011%20122%2038L92%2065Z%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22%23c0e6ff%22%20fill%3D%22none%22%20stroke-width%3D%223%22%20d%3D%22M61%2038L92%2064L124%2038M92%2064V169M72%20122L60%20141M112%20122L124%20141%22%2F%3E%3Cg%20transform%3D%22translate(118%2055)%20rotate(-18)%22%3E%3Cpath%20d%3D%22M0%2012L16%200L32%2012V51H0Z%22%20fill%3D%22%23ff883b%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22%23633226%22%2F%3E%3Ctext%20x%3D%225%22%20y%3D%2240%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3E%25%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.light .classroom .chunks b:last-child:after{color:#865004}
+@media(max-height:825px) and (min-width:761px){
+ .classroom .portrait,.classroom:not(.lobby) :is(#laura,.standby){width:165px}
+ .classroom .paper{width:176px}
+ .classroom .captions,.classroom .pad{padding:5px 12px;margin-top:6px}
+ .classroom .controls{margin-top:9px}
+ .classroom .controls button,.classroom .pad button{min-height:38px;padding:6px 11px}
+ .classroom .board{min-height:390px}
+ .classroom #scene{padding:1cqw 0}
+ .classroom .jacket{max-width:212px}
+ .classroom .heading{margin:9px 0}
+ .lobby .greeting{margin:12px auto}
+ .lobby #laura,.lobby .standby{width:min(100%,41vh)}
+}
+@media(max-width:1000px){
+ .classroom .workspace{gap:10px;grid-template-columns:minmax(0,1fr) 251px}
+ .classroom .brand span{display:none}
+ .classroom .pad{padding:6px}
+ .classroom .tools button{min-width:36px}
+}
+@media(max-width:760px){
+ .classroom header .wrap{gap:5px;flex-wrap:wrap;min-height:55px;padding:4px 0}
+ .classroom .brand{font-size:15px}
+ .classroom header .primary{font-size:13px;padding:7px}
+ .classroom .switch{order:5;width:100%;justify-content:center}
+ .classroom main.wrap{display:flex;flex-direction:column;gap:8px}
+ .classroom .workspace,.classroom .workspace aside{display:contents}
+ .classroom .heading{order:0;align-items:start;flex-direction:column;min-height:89px;margin:10px 0 0;padding-right:117px;justify-content:center}
+ .classroom .progress{flex-wrap:wrap;gap:4px}
+ .classroom:not(.lobby) :is(.portrait,#laura,.standby){width:105px;position:absolute;right:3%;margin-top:10px;border-radius:12px}
+ .classroom main{position:relative}
+ .classroom .board{order:1;min-height:345px}
+ .classroom .captions{order:2;margin:0;padding:9px 12px}
+ .classroom .controls{order:3;gap:6px;margin:0}
+ .classroom .pad{order:4;margin:0;padding:10px}
+ .classroom .paper{width:min(100%,290px)}
+ .classroom .foot,.classroom #error{order:5}
+ .classroom .standby:after{display:none}
+ .classroom #line{font-size:14px}
+ .classroom .controls button{font-size:14px;min-height:42px;padding:7px 10px}
+ .classroom .controls form{flex-basis:100%}
+ .classroom #laura{aspect-ratio:1.26}
+ .lobby .workspace{display:contents}
+ .lobby .greeting{margin:10px 0}
+ .lobby #laura,.lobby .standby{width:min(90%,42vh)}
+}
+
+.classroom .crumb{display:none}
+.classroom .heading{justify-content:flex-end}
+@media(max-width:760px){.classroom .heading{justify-content:center}.classroom .crumb{display:block}}
+
+.voice-fallback .standby:after{content:'Laura · Voice only'}
+.voice-fallback .captions{border-color:var(--mint)}
+
+.ink-lines svg.shape{width:min(100%,510px);margin:auto;stroke:var(--sky);stroke-width:3;stroke-dasharray:none;fill:var(--hover)}
+.shape text{stroke:none;fill:var(--text);font:600 20px 'Segoe UI',sans-serif;text-anchor:middle}
+.math-prompt,.spoken-question{font:600 clamp(17px,3cqw,25px)/1.4 'Segoe UI',sans-serif;color:var(--text);overflow-wrap:anywhere}
+.spoken-question{background:var(--hover);padding:12px 4cqw;border-bottom:1px solid var(--edge)}
+.geometry-mode .classroom-topic,.geometry-mode .crumb,.geometry-mode .progress{display:none}
+.geometry-mode .brand:after{content:' / Geometry';color:var(--sky)}
+@media(min-width:761px){.geometry-mode .heading{min-height:0}}
+.ink-lines>div.long-line{font:600 clamp(16px,3cqw,24px)/1.45 'Segoe UI',sans-serif}
+
+.classroom:not(.lobby) .choose-first,.open-maths .progress,.open-maths .board .bar strong svg{display:none}
+.open-maths .heading{justify-content:flex-start}
+.classroom .open-topic{font-size:14px;padding:7px 12px;min-height:38px;white-space:nowrap}
+.classroom .bar .open-topic{color:var(--sky);background:var(--hover);border-color:transparent;margin-right:auto}
+.maths-card{font:400 17px/1.45 "Segoe UI",sans-serif;display:block;min-width:0;color:var(--text);overflow-wrap:anywhere}
+.maths-card>svg{width:min(100%,500px);height:auto;max-height:32vh;stroke:none;stroke-dasharray:none;fill:none;margin:0 auto 10px}
+.maths-card>span{display:inline-block;padding:1px 9px;font-weight:600;font-size:15px;margin:4px 10px 6px 0}
+.maths-card .maths-step{padding:5px 0;font-size:clamp(17px,3cqw,25px);font-weight:500;color:var(--sky)}
+.maths-card .math-prompt{margin-top:14px;padding:12px 15px;background:var(--hover);border-radius:12px}
+.data-scroll{overflow-x:auto}
+.maths-card table{width:100%;border-collapse:collapse}
+.maths-card :is(th,td){border:1px solid var(--edge);text-align:center;padding:8px;min-width:48px}
+.maths-card th{background:var(--hover)}
+.maths-card h3{font-size:clamp(21px,4cqw,32px);letter-spacing:-.7px;margin:0 0 10px}
+.maths-card .topic-choice{display:flex;gap:8px;margin:20px 0 14px}
+.topic-choice input{width:0}
+.topic-ideas{display:flex;gap:8px;flex-wrap:wrap}
+.topic-ideas button{font-size:14px;min-height:38px;padding:7px 10px}
+.topic-state{color:var(--mint);font-weight:600;margin-top:18px}
+.open-maths .brand{min-width:0;overflow:hidden}
+.open-maths .classroom-topic{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){
+ .classroom .bar .open-topic{font-size:13px;padding:6px}
+ .classroom .board .bar{gap:5px;flex-wrap:wrap}
+ .classroom .bar strong svg{display:none}
+ .maths-card{font-size:15px}
+ .classroom .maths-card>svg{max-height:none}
+}
+
+.open-maths #again{display:none}
+.classroom.open-maths .bar .open-topic{margin-left:auto;margin-right:0}

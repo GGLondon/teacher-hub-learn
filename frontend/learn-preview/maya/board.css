@@ -1,4 +1,32 @@
 .switch,#face{display:none}
+.voice-board:not(.board-ready)>*{visibility:hidden}
+.voice-board:not(.board-ready)::before{content:'Loading Laura…';position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);background:var(--page);font:500 16px system-ui}
+.voice-board.board-error::before{content:'Laura couldn’t load. Please refresh the page.'}
+.meeting.lobby :is(.pad,.board,.heading,#hint,#latency),.meeting:not(.lobby) .greeting,.meeting .actions[hidden]{display:none}
+.meeting.lobby .portrait{width:min(100%,38vh);margin:auto}
+.meeting.lobby #laura{width:min(100%,38vh);aspect-ratio:1.26;margin:auto}
+.meeting .video-info{display:block;color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+.meeting .video-time{display:block;margin:6px auto;text-align:center;width:fit-content}
+.meeting #video-call{border:1px solid var(--sky);min-height:46px}
+@media(max-width:760px){.meeting:not(.lobby) .video-time{position:absolute;right:4%;top:60px;font-size:12px;padding:2px 6px}}
+.meeting.lobby .controls{justify-content:center;margin:14px auto 0}
+.meeting.lobby #play{min-height:46px;min-width:170px}
+.meeting.lobby .foot{max-width:540px;margin:16px auto;text-align:center;line-height:1.5}
+.meeting.lobby .greeting{margin:14px auto}
+.meeting.lobby .captions{padding:16px 20px}
+.meeting .journey{color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:22px;padding:24px;width:min(94vw,500px);margin:auto}
+.meeting .journey::backdrop{background:#031125aa}
+.journey h2{font-size:23px;text-align:left;margin:0}
+.journey p{color:var(--muted);margin:12px 0}
+.journey label{display:block;margin:14px 0;font-weight:600}
+.journey input{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400}
+.journey .close-notes{float:right;font-size:20px;padding:3px 10px}
+.journey .actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:760px){
+ .meeting .mode{display:none}
+ .meeting.lobby .foot{display:block}
+ .meeting .my-notes{padding:6px;font-size:13px}
+}
 .mode,#phase,#latency{font-size:14px;font-weight:600;color:var(--sky)}
 .mode{display:flex;align-items:center;gap:9px}
 .mode i{width:9px;height:9px;border-radius:50%;background:var(--sky)}

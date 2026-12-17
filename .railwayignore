@@ -1,0 +1,10 @@
+**/.env*
+**/*.log
+tmp/
+node_modules/
+output/
+references/
+supabase/
+dist/
+.git/
+.vercel/

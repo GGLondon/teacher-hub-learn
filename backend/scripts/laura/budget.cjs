@@ -1,11 +1,11 @@
-// Five rehearsal starts and four presentation starts. One start reserves
+// Five rehearsal starts and two desktop presentation starts (two are on Learn online). One start reserves
 // a full three-minute provider slot, even across restarts and early hangups.
 const fs=require('node:fs')
 const path=require('node:path')
 function budget(directory,now=Date.now()){
  const presentation=now>=Date.parse('2026-12-17T11:30:00Z')
  const period=presentation?'presentation':'rehearsal'
- const limit=presentation?4:5
+ const limit=presentation?2:5
  const slot=i=>path.join(directory,'2026-12-17-'+period+'-'+i)
  function info(){
   let left=0

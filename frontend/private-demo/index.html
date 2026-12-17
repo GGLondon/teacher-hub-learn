@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Teacher Hub Learn</title><link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111d;color:#f5f9ff;font:16px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid #23334c;background:#101827;padding:18px 6%;display:flex;align-items:center;font-size:19px;font-weight:700;gap:6px}svg{background:linear-gradient(135deg,#48b6ff,#1f55ec);border-radius:11px;padding:6px;width:36px;height:36px;margin-right:4px}span{color:#88caff}
+main{min-height:calc(100svh - 76px);display:grid;place-items:center;padding:24px}
+section{width:min(100%,780px);display:grid;grid-template-columns:44% 1fr;border:1px solid #31425e;background:#151f30;border-radius:26px;overflow:hidden}
+figure{margin:0;background:linear-gradient(transparent 55%,#051329ed),url('/laura.jpg') center/cover;display:flex;align-items:end;padding:24px;font-weight:600}
+form{padding:clamp(24px,4vw,42px)}h1{font-size:30px;margin:8px 0;letter-spacing:-1px}p{color:#bcd0e6;margin:0 0 24px}label{font-weight:600;font-size:14px}
+input,button{display:block;width:100%;font:inherit;border-radius:11px;padding:12px 14px;color:white}input{background:#0b1526;border:1px solid #476183;margin:7px 0 17px}button{cursor:pointer;background:#2463dc;border:none;font-weight:650}button:hover{filter:brightness(1.14)}button+button{background:none;color:#92cdff;margin-top:4px}small{color:#8bcdff;font-weight:700;letter-spacing:1.6px;font-size:11px}#error{color:#ffcd88;font-size:14px;margin:10px 0}
+h1{line-height:1.16;text-wrap:balance}button span{display:block;color:inherit;font-size:13px;font-weight:400;margin-top:3px}button+button{margin-top:10px;border:1px solid #394f6b}button+button span{color:#bcd0e6}
+@media(max-width:660px){section{display:block;max-width:400px}figure{height:clamp(130px,22svh,195px);background-position:center 37%;padding:16px}main{padding:15px}form{padding:20px}h1{font-size:26px}p{margin-bottom:16px}button{padding:10px 8px}}
+</style></head>
+<body><header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5-10-5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg>Teacher Hub <span>Learn</span></header>
+<main><section><figure>Laura · AI maths tutor</figure><form method="post" action="/login">
+<small>PRIVATE DEMO</small><h1>Meet Laura, your AI tutor</h1><p>Personalised, one-to-one tuition that adapts to how you learn, at your own pace.</p>
+<label for="code">Demo access code</label><input type="password" name="code" id="code" required maxlength="128" autocomplete="current-password"><div role="alert" id="error"></div>
+<button name="view" value="alex">Experience a lesson →<span>See how Laura teaches a student.</span></button>
+<button name="view" value="jaz">Explore the tutor dashboard →<span>See how teachers monitor progress and plan learning.</span></button></form></section></main>
+<script>if(location.search.includes('error=1'))document.getElementById('error').textContent='Check your access code and try again.'</script></body></html>

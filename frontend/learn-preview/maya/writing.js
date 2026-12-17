@@ -1,3 +1,4 @@
+import {renderMaths} from './maths.js'
 // Single-line pen strokes for the most common GCSE calculation symbols.
 const glyph={
  '0':'M9 2 C2 -1 -2 17 5 18 C12 20 15 0 8 2',
@@ -48,6 +49,36 @@ function ink(row,text){
  row.append(svg)
 }
 import {picture,money} from './percentage.mjs'
+// Only fixed SVG geometry. All tutor-provided labels use textContent.
+function diagram(work){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 480 220')
+ svg.setAttribute('class','shape')
+ svg.setAttribute('role','img')
+ svg.setAttribute('aria-label',[work.shape,...work.labels].join(', '))
+ const angles=work.labels.some(v=>/°|degree/i.test(v))
+ const right=work.shape==='right triangle'
+ const [drawing,positions]=({
+  rectangle:['<rect x="106" y="27" width="268" height="145" rx="3"/>',[[240,203],[433,107]]],
+  square:['<rect x="165" y="22" width="150" height="150"/>',[[240,203],[375,105]]],
+  circle:['<circle cx="240" cy="108" r="94"/><path d="M240 108h94"/><circle cx="240" cy="108" r="3"/>',[[286,95]]],
+  'straight line':['<path d="M30 172H450M240 172L330 15"/><path d="M174 172a66 66 0 0 1 132 0"/>',[[143,124],[346,135]]]
+ })[work.shape]||[
+  right?'<path d="M114 172V26L376 172Z M114 150h22v22"/>':
+   '<path d="M95 172L224 25L390 172Z"/>'+(angles?'':'<path stroke-dasharray="5 5" d="M224 25V172m0-18h18v18"/>'),
+  angles?(right?[[69,178],[410,178],[73,35]]:[[62,178],[425,178],[225,18]]):[[240,203],right?[58,100]:[262,124]]
+ ]
+ svg.innerHTML=drawing
+ positions.forEach(([x,y],i)=>{
+  if(!work.labels[i])return
+  const text=document.createElementNS(svg.namespaceURI,'text')
+  text.setAttribute('x',x);text.setAttribute('y',y)
+  text.textContent=work.labels[i]
+  if(text.textContent.length>8){text.setAttribute('textLength','85');text.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  svg.append(text)
+ })
+ return svg
+}
 export function makeWriting(host,back,report=()=>{}){
  const page=host.querySelector('.page'),nav=host.querySelector('nav')||host.querySelector('.tools')
  const panel=document.createElement('section')
@@ -126,6 +157,7 @@ export function makeWriting(host,back,report=()=>{}){
   if(!work||count>=work.lines.length)return
   const row=document.createElement('div')
   lines.append(row)
+  if(work.lines[count].text.length>36)row.className='long-line'
   ink(row,work.lines[count++].text)
   more.disabled=count===work.lines.length
   more.textContent=more.disabled?'All lines shown':'Next line →'
@@ -142,7 +174,33 @@ export function makeWriting(host,back,report=()=>{}){
   panel.querySelector('h2').textContent=next.title
   work=next;count=0;paused=false;attempts=0;solved=false;more.hidden=false
   lines.replaceChildren()
+  host.querySelector('.spoken-question')?.remove()
+  panel.querySelector('#resumeTask').textContent=work.topicBoard?'← Jacket exercise':'← Back to exercise'
+  const geometry=work.title==='Geometry'&&!work.topicBoard
+  document.body.classList.toggle('open-maths',!!work.topicBoard)
+  const topic=document.querySelector('.classroom-topic')
+  if(topic)topic.textContent=' / '+(work.topicBoard?work.title:'Percentages')
+  const crumb=document.querySelector('.crumb')
+  if(crumb)crumb.textContent='GCSE Maths › '+(work.topicBoard?work.title:'Percentages')
+  host.classList.toggle('geometry',geometry)
+  document.body.classList.toggle('geometry-mode',geometry)
+  panel.querySelector('.ink-label').textContent=work.method||work.question?'Your turn':'Laura’s working'
+  if(work.topicBoard){
+   more.hidden=true
+   panel.querySelector('.ink-label').textContent='GCSE Maths'
+   renderMaths(lines,work)
+   return
+  }
   if(work.method){drawPicture();return}
+  if(work.question){
+   more.hidden=true
+   if(work.shape)lines.append(diagram(work))
+   const question=document.createElement('p')
+   question.className='math-prompt'
+   question.textContent=work.question
+   lines.append(question)
+   return
+  }
   show()
  }
  more.onclick=()=>{
@@ -151,10 +209,10 @@ export function makeWriting(host,back,report=()=>{}){
   report('[Practice] I asked for a different approach. Already switched to '+describe())
  }
  return {open,pause,finish,
-  close(){pause();work=null;page.hidden=nav.hidden=false;panel.hidden=true},
-  current:()=>work?.method?describe():work?'Live example: '+work.title+'. Visible working: '+work.lines.slice(0,count).map(l=>l.text).join('; '):'',
+  close(){pause();work=null;host.classList.remove('geometry');document.body.classList.remove('geometry-mode','open-maths');const topic=document.querySelector('.classroom-topic'),crumb=document.querySelector('.crumb');if(topic)topic.textContent=' / Percentages';if(crumb)crumb.textContent='GCSE Maths › Percentages';host.querySelector('.spoken-question')?.remove();page.hidden=nav.hidden=false;panel.hidden=true},
+  current:()=>work?.topicBoard?work.title+' '+work.question:work?.method?describe():work?.question?work.title+' '+work.question:work?'Live example: '+work.title+'. Visible working: '+work.lines.slice(0,count).map(l=>l.text).join('; '):'',
   replay(){open(work);finish()},
-  hint(){if(work.method){if(!solved)lines.querySelector('p').textContent=work.tip;return}
+  hint(){if(work.topicBoard)return;if(work.question&&!work.method)return;if(work.method){if(!solved)lines.querySelector('p').textContent=work.tip;return}
    if(count<work.lines.length)show();else panel.querySelector('h2').textContent=work.title+' · Check each step'},
   cue(line){
    if(paused||!work||count>=work.lines.length)return

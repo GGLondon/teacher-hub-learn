@@ -10,6 +10,7 @@ async function verify(){
 }
 if(location.origin==='http://127.0.0.1:5316'){
  contextBridge.exposeInMainWorld('learnLaura',{
+  trace:(label,code)=>ipcRenderer.send('learn:trace',label,code),
   verify,info:()=>ipcRenderer.invoke('learn:budget'),
   prepare:async()=>{
    if(!(await ipcRenderer.invoke('learn:budget')).left)throw Error('No starts left for this period.')

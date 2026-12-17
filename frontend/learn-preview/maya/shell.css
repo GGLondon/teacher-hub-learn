@@ -1,0 +1,34 @@
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+ .portrait,#laura:not([hidden]){view-transition-name:laura}
+ ::view-transition-group(laura){animation-duration:.72s;animation-timing-function:cubic-bezier(.22,.75,.24,1)}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
+:root{--rail:#0f1725;--hover:#1b3657;--surface:#151f30;--muted:#bacbe2;--page:#0b111d;--text:#f3f7ff}
+:root.light{color-scheme:light;--rail:#fff;--surface:#fff;--hover:#e4efff;--page:#f5f8fd;--text:#112747;--edge:#d5e0ee;--muted:#50627a;--sky:#165abb;--mint:#08725c;--paper:white;--ink:#112747}
+.light body{background:var(--page);color:var(--text)}
+.light header{background:white;border-color:var(--edge)}
+.portrait{position:relative;background:#142137 url('/laura.jpg') center / cover no-repeat;aspect-ratio:1.26;border-radius:20px;overflow:hidden;box-shadow:0 10px 32px #04142e18}
+.portrait span{position:absolute;bottom:0;left:0;right:0;color:white;background:linear-gradient(transparent,#051225de);padding:36px 16px 13px;font-size:14px;text-align:left}
+body.shell{padding-left:76px}
+body.shell.expanded{padding-left:218px}
+.rail{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:76px;position:fixed;z-index:20;inset:0 auto 0 0;overflow:auto;background:var(--rail);border:0;border-right:1px solid var(--edge);padding:16px;gap:10px}
+.expanded .rail{width:218px}
+.rail button,.iconButton{display:flex;align-items:center;justify-content:center;flex:none;background:none;color:var(--muted);width:44px;height:44px;min-height:44px;border:0;padding:0;border-radius:12px;gap:13px;font-size:15px}
+.rail svg,.iconButton svg{width:21px;height:21px;flex:none}
+.rail button:hover,.rail [aria-current],.iconButton:hover{background:var(--hover);color:var(--sky)}
+.rail span{display:none}
+.expanded .rail span{display:inline}
+.expanded .rail button{width:100%;justify-content:start;padding-left:11px}
+.rail .railLogo,.expanded .rail .railLogo{padding:0;gap:7px;font-size:14px;letter-spacing:-.4px;color:var(--text);margin-bottom:10px;white-space:nowrap}
+.railLogo svg{width:39px;height:39px;background:linear-gradient(145deg,#55bcff,#165bff);padding:7px;color:white;border-radius:12px}
+.railLogo b{color:var(--sky)}
+.rail .last{margin-top:auto}
+.iconButton.burger,.shade{display:none}
+@media(max-width:760px){
+ body.shell,body.shell.expanded{padding-left:0}
+ .shell:not(.expanded) .rail{display:none}
+ .iconButton.burger{display:flex}
+ .expanded .shade{display:block;position:fixed;inset:0;background:#03102580;z-index:19}
+}
+@media print{body.shell,body.shell.expanded{padding:0}.rail,.shade{display:none}}
