@@ -1,0 +1,56 @@
+
+const clues=['She folded the invitation along its crease, then opened it to check the time again.','This time the paper split along the fold.','A boy came out in tears.','Nell went down one step.','A bus for home was pulling up across the road.']
+const choices=['She’s certain she’ll get the part.','She’s nervous and might leave.','She’s annoyed with the pianist.']
+const hints=['Watch what Nell does when the bus arrives. What choice does she have?','Look for something Nell does more than once, or a movement towards the exit.','Start with “The word … suggests … because …”. Explain what you imagine Nell thinking.']
+const tasks=['Read for clues','Choose evidence','Explain your thinking','Try it on your own']
+function passage(){
+ if(s.step===3)return `<div class="tag">${I('BookOpen')} Fresh passage · Independent check</div><h2 class="space">The team sheet</h2><div class="passage"><p>Idris had checked the list twice before anyone else arrived. He stood back to let the others see.</p><p>When they cheered, he folded his hands behind his back so nobody would see his fingers shaking.</p></div>`
+ const q=i=>s.step===1?`<button aria-pressed="${s.quote===i}" class="${s.quote===i?'picked':''}" onclick="chooseQuote(${i})">${clues[i]}</button>`:s.step===2&&s.quote===i?`<mark>${clues[i]}</mark>`:clues[i]
+ return `<div class="line"><span class="tag">${I('BookOpen')} Fiction · Original practice text</span><small>Component 1</small></div>
+ <h2 class="space">The last audition</h2>${s.step===1?'<p class="tag">Tap an underlined sentence to select it.</p>':''}
+ <div class="passage"><p>At six, Nell was still outside the theatre. She had been there since half past five.</p><p>${q(0)} ${q(1)}</p><p>Beyond the doors a piano stumbled through the same four bars. It stopped. ${q(2)} His father hurried after him, carrying both their coats.</p><p>${q(3)} ${q(4)}</p><p>“Next!” The woman at the desk was already looking past her.</p><p>Nell put the two halves of the letter on the desk, side by side.</p><p>“I’ll be singing without the piano,” she said. “If that’s all right.”</p></div>`
+}
+function coach(message){
+ return `<div class="coach space"><div class="row"><span class="sig">${I('Waves',23)}</span><strong>Laura</strong><small>Sample guidance</small></div><p>${message}</p>${s.hints.includes(s.step)?`<p><b>Clue</b> · ${hints[s.step]}</p>`:btn('Give me a clue','hint()','textbtn','Lightbulb')}</div>`
+}
+function promptCard(){
+ const n=s.step
+ let body
+ if(!n)body=`<h2>How does Nell feel just before she’s called?</h2><div class="options">${choices.map((v,i)=>btn(v,'selectChoice('+i+')',s.choice===i?'active':'',s.choice===i?'CheckCircle2':'Circle')).join('')}</div>`+coach('Read to the end of the scene. Choose the answer you can best support with evidence.')
+ if(n===1)body=`<h2>Which line shows Nell’s hesitation?</h2><p>Select one underlined sentence in the story.</p><div class="quote">${s.quote<0?'Your chosen line will appear here.':esc(clues[s.quote])}</div>`+coach('You spotted that Nell might leave. Now find a detail about Nell herself to back that up.')
+ if(n===2)body=`<h2>How does this detail show Nell is nervous?</h2><div class="quote">${esc(clues[s.quote])}</div><label for="answer">${s.original?'Improve your answer if you’d like':'Explain in your own words'}</label><textarea id="answer" oninput="set('draft',this.value)" maxlength="1200" placeholder="I think Nell…">${esc(s.draft)}</textarea>`+coach(s.original?['What does “again” suggest about how often she’s checked the time?','How many times might Nell have folded the paper for it to split?','Whose feelings does this line describe?','Why might the writer show just one step instead of Nell running away?','What does the bus offer Nell?'][s.quote]:'Choose one word or action. What does it tell you that the word “nervous” alone doesn’t?')
+ if(n===3)body=`<h2>What impression do you get of Idris?</h2><p>Use a detail from the new passage and explain how it creates that impression.</p><div class="rule"></div><label for="answer">Your independent answer</label><textarea id="answer" maxlength="1200" oninput="set('solo',this.value)" placeholder="Write your answer here…">${esc(s.solo)}</textarea><p class="small">No hints this time. Mr Twist will see this answer alongside your practice.</p>`
+ return `<div class="tag">Step ${n+1} of 4 · ${tasks[n]}</div><div class="steps">${tasks.map((_,i)=>`<span class="${i<n?'past':i===n?'now':''}"></span>`).join('')}</div>${body}<div id="notice" role="status"></div><div class="actions">${next(['Check answer','Use this evidence',s.original?'Try the next passage':'Get Laura’s feedback','Finish lesson'][n],'advance()')}</div>`
+}
+function lesson(){
+ if(s.step===4)return title('GCSE English Language · Component 1','Lesson complete, Alex','The last audition · 4 of 4 steps complete')+`<div class="grid"><section class="card"><h2>Your reading practice</h2>${evidence()}<p>Mr Twist can now review your independent answer.</p></section><aside class="stack"><section class="card"><h2>How did you find it?</h2><div class="actions">${['Tricky','About right','Easy'].map((x,i)=>btn(x,'rate('+i+')',s.rating===x?'active':'outline')).join('')}</div><p class="small">${s.rating?'Thanks. Your feedback is in the teacher view.':'Optional · visible to Mr Twist'}</p></section>${next('Back to dashboard',"go('home')")}${btn('Preview Mr Twist’s view',"filter=0;go('teacher');review(0)")}</aside></div>`
+ return `<div class="line heading">${btn('Dashboard',"go('home')",'textbtn','ArrowLeft')}<span class="small">GCSE English Language · Understanding character</span></div><div class="phoneTask"><small>Step ${s.step+1} of 4 · ${tasks[s.step]}</small><h3>${['How does Nell feel just before she’s called?','Tap the line that shows Nell’s hesitation.','How does the highlighted detail show Nell is nervous?','What impression do you get of Idris?'][s.step]}</h3><a href="#questions">Go to question ↓</a></div><div class="lessonGrid"><section class="card" id="passage">${passage()}</section><section class="card" id="questions">${promptCard()}</section></div>`
+}
+function rate(i){set('rating',['Tricky','About right','Easy'][i]);go('lesson')}
+function refreshQuestion(){save();$('#questions').innerHTML=promptCard()}
+function hint(){if(!s.hints.includes(s.step))s.hints.push(s.step);refreshQuestion()}
+function selectChoice(i){s.choice=i;refreshQuestion()}
+function chooseQuote(i){s.quote=i;$('#passage').innerHTML=passage();refreshQuestion();$('#questions').scrollIntoView({block:'nearest'})}
+function advance(){
+ const warn=m=>$('#notice').textContent=m
+ if(!s.step){
+  if(s.choice<0)return warn('Choose an answer first.')
+  s.tries.push(s.choice);save()
+  if(s.choice!==1)return warn(s.choice===0?'She does go in eventually. Look again at what she does just before she hears “Next!”.':'The piano stumbles, but does Nell react to it? Look at the steps and the bus.')
+ }else if(s.step===1){
+  if(s.quote<0)return warn('Pick a sentence from the passage first.')
+  if([2,4].includes(s.quote))return warn('That helps set the scene. Try a line about something Nell does herself.')
+ }else if(s.step===2){
+  if(!s.draft.trim())return warn('Write a short explanation first.')
+  if(!s.original){s.original=s.draft;refreshQuestion();return}
+ }else if(!s.solo.trim())return warn('Have a go at explaining one detail first.')
+ s.step++;go('lesson')
+}
+function evidence(){
+ return `<div class="rule"></div><h3>First choice</h3><p>${esc(choices[s.tries[0]])||'No answer checked yet.'} ${s.tries.length>1?'· '+s.tries.length+' attempts':''}</p>${s.step>=2?`<h3 class="space">Selected evidence</h3><div class="quote">${esc(clues[s.quote])}</div>`:''}
+ ${s.original?`<h3 class="space">First explanation</h3><div class="quote">${esc(s.original)}</div>${s.step>=3&&s.draft!==s.original?`<h3>Revised explanation</h3><div class="quote">${esc(s.draft)}</div>`:''}`:''}
+ <h3 class="space">Support used</h3><p>${s.hints.length?'Clues for '+s.hints.map(i=>tasks[i].toLowerCase()).join(', '):'No clues requested'}${s.original?' · Laura’s follow-up shown':''}</p>
+ <h3 class="space">Independent check · The team sheet</h3>${s.step===4?`<div class="quote">${esc(s.solo)}</div>`:'<p>Awaiting submission</p>'}`
+}
+
+

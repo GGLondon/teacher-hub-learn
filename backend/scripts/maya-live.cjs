@@ -7,6 +7,7 @@ const backend=path.resolve(__dirname,'..')
 const folder=path.join(backend,'../frontend/learn-preview/maya')
 const hosted=process.env.LEARN_HOSTED==='1'||!!process.env.RAILWAY_SERVICE_ID
 const gate=hosted?require('./private-demo.cjs')(process.env.LEARN_CODE_HASH):null
+const school=hosted&&process.env.LEARN_CLASS_DB ? require('./class.cjs').create(JSON.parse(process.env.LEARN_CLASS_DB)) : null
 const video=hosted?require('./laura/online.cjs').online():null
 const key=process.env.OPENAI_TEST_API_KEY||(!hosted&&require('dotenv').parse(readFileSync(path.join(backend,'.env.ai-test'))).OPENAI_TEST_API_KEY)
 if(!key)throw Error('Set OPENAI_TEST_API_KEY for the local Laura rehearsal')
@@ -17,6 +18,7 @@ let bridge,callLog,percentagePicture
 const files=new Set(['index.html','lesson.css','shell.css','shell.js','live.js','face.js','mic.js','a.png','b.png','laura.jpg','board.js','board.css',
  'headaudio/headaudio.mjs','headaudio/headworklet.mjs','headaudio/model-en-mixed.bin'])
 const server=createServer((req,res)=>{
+ if(school && /^\/class(?:[/?]|$)/.test(req.url))return school(req,res)
  if(gate?.handle(req,res))return
  if(video&&req.url==='/video-info'&&req.method==='GET'){
   res.setHeader('Content-Type','application/json')

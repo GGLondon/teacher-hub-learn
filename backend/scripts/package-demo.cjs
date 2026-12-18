@@ -7,7 +7,7 @@ const api=out+'/api'
 const web=out+'/web'
 const save=(file,content)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content)}
 const copy=(src,dest)=>save(dest,fs.readFileSync(src))
-for(const file of ['maya-live.cjs','private-demo.cjs','meet.cjs','writing.cjs','maths.cjs','laura/diagnostics.cjs']){
+for(const file of ['maya-live.cjs','private-demo.cjs','class.cjs','class-ui.cjs','welcome-audio.cjs','lorena-welcome.mp3','meet.cjs','writing.cjs','maths.cjs','laura/diagnostics.cjs']){
  copy('backend/scripts/'+file,api+'/backend/scripts/'+file)
 }
 const base='frontend/learn-preview/'

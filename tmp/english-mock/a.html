@@ -1,0 +1,63 @@
+
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English pilot · Teacher Hub Learn</title><style>/*styles*/</style></head><body>
+<header></header><main class="wrap"></main><dialog></dialog><template id="art"><!--stage--></template>
+<script>
+const icons=/*icons*/,I=(n,size=18)=>icons[n].replace('width="24"','width="'+size+'"').replace('height="24"','height="'+size+'"')
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const btn=(label,act,css='outline',icon='')=>`<button class="${css}" onclick="${act}">${icon?I(icon):''}${label}</button>`
+const next=(label,act)=>btn(label+' '+I('ArrowRight'),act,'primary')
+const tile=(icon,colour='')=>`<span class="tile ${colour}">${I(icon,26)}</span>`
+const title=(tag,h,sub)=>`<div class="heading"><div class="tag">${tag}</div><h1>${h}</h1><p>${sub}</p></div>`
+const names=['Alex G','Amira H','Ben T','Charlie L','Dylan J','Eli P','Freya N','Grace W','Harun B','Isla D','Jai R','Kai S','Leah M','Mina F','Noah V','Ola J','Ruby K','Zara C']
+const courses=['Finding the facts','The last audition','Two views of a bridge']
+const statuses=['All students','Completed','In progress','Not started']
+const group='26/27-GC-ENG-C3'
+const fresh=()=>({step:0,choice:-1,tries:[],quote:-1,draft:'',original:'',hints:[],solo:'',mail:initialMail(),rating:''})
+let s=fresh(),screen='home',filter=0
+try{s=JSON.parse(sessionStorage.englishDemo||'null')||s}catch{}
+if(!s.mail){
+ s.mail=initialMail()
+ if(s.note)s.mail.unshift({kind:0,ids:[0],body:s.note,read:[],when:'Earlier'})
+}
+function save(){try{sessionStorage.englishDemo=JSON.stringify(s)}catch{}}
+function set(k,v){s[k]=v;save()}
+function popup(title,body){
+ const d=$('dialog')
+ d.innerHTML=`<div class="line"><h2>${title}</h2>${btn(I('X'),"closeDialog()","icon")}</div>${body}`
+ d.querySelector('button').setAttribute('aria-label','Close')
+ if(!d.open)d.showModal()
+}
+function closeDialog(){$('dialog').close()}
+function menu(){
+ popup('Teacher Hub Learn',btn('Alex’s dashboard',"go('home')",'navItem','Home')+btn('The last audition',"go('lesson')",'navItem','BookOpen')+btn('Mr Twist’s class',"go('teacher')",'navItem','Users')+btn('Pilot roadmap','plan()','navItem','Map'))
+}
+function plan(){popup('Pilot roadmap',`<div class="rule"></div><h3>1 · Prepare the first unit</h3><p>Confirm the scheme of work with Mr Twist. Prepare the texts and questions manually, agree the answers and assign one reading lesson.</p><h3>2 · Try it with 18 students</h3><p>Let students resume at home. Show Mr Twist who started, who finished and how each learner answered independently. Check college Wi-Fi and simultaneous access before class.</p><h3>3 · Learn from the trial</h3><p>Review feedback and adjust the teaching. Add teacher editing and document uploads only when we know what would save Mr Twist time.</p>`)}
+function go(where){
+ closeDialog();screen=where;save()
+ const teacher=screen==='teacher'
+ $('header').innerHTML=`<nav class="wrap"><div class="brand"><button aria-label="Menu" class="icon" onclick="menu()">${I('Menu',21)}</button><span class="logo">T</span>Teacher Hub <b>Learn</b></div>
+ <div class="switch">${btn('Alex · Student',"go('home')",teacher?'':'on','GraduationCap')}${btn('Mr Twist · Teacher',"filter=0;go('teacher')",teacher?'on':'','Users')}</div>
+ <div class="identity">${teacher?'':`<button aria-label="Student messages" class="icon" onclick="showInbox()">${I("Mail",21)}<span id="mailLabel">${unread()||""}</span></button>`}<button aria-label="Switch theme" class="icon" onclick="document.body.classList.toggle('light');this.innerHTML=I(document.body.classList.contains('light')?'Moon':'Sun',21)">${I(document.body.classList.contains('light')?'Moon':'Sun',21)}</button><span class="avatar">${teacher?'MT':'A'}</span><div class="who"><strong>${teacher?'Mr Twist':'Alex'}</strong><div class="small">${teacher?'English':'Founder Member'}</div></div></div></nav>`
+ $('main').innerHTML=(teacher?teacherPage():where==='home'?dashboard():lesson())+`<footer class="line"><span>Interactive preview · Fictional class data</span><div class="row">${btn('Roadmap','plan()','textbtn','Map')}${btn('Reset preview','resetAsk()','textbtn','RotateCcw')}</div></footer>`
+ if(teacher)drawRows()
+ scrollTo(0,0)
+}
+function resetAsk(){popup('Reset the preview?',`<p>Clear Alex’s practice answers, help history and all mock messages and receipts in this preview?</p>${btn('Reset preview',"s=fresh();filter=0;go('home')",'primary')}`)}
+function details(i){
+ if(i===1)return go('lesson')
+ popup(courses[i],i===0?`<p class="done">${I('CheckCircle2')} Completed · 4 out of 5 correct</p><p>You found four details without help. Next time, check whether the question asks how long something took or when it happened.</p>${next('Open the next lesson',"go('lesson')")}`:`<p>Component 2 · Paired non-fiction</p><p>Compare a modern newspaper column with a letter about two new bridges. Look for what the writers value, and how you can tell.</p><p class="small">Planned for Friday. This preview includes the first interactive fiction lesson only.</p>`)
+}
+function dashboard(){
+ const complete=s.step===4,count=complete?2:1
+ const state=complete?'Review lesson':s.step||s.tries.length||s.choice>=0?'Continue lesson':'Start lesson'
+ return title('GCSE English Language','Welcome back, Alex',complete?'You’ve finished your reading practice. Check back for feedback from Mr Twist.':'Your next lesson is ready. Pick up where you left off, in class or at home.')+`
+ <div class="grid"><div class="stack"><section class="hero">${$('#art').innerHTML}<div class="eyebrow">${complete?'Completed':'Up next'} · Component 1</div><h2>The last audition</h2><p>Can you tell how Nell feels before she walks on stage? Find the clues in the story.</p><div class="row">${I('Clock',16)} 12 min &nbsp; · &nbsp; ${I('BookOpen',16)} Fiction</div>${next(state,"go('lesson')")}</section>
+ <section class="section"><div class="line"><h2>This week’s lessons</h2><small>${count} of 3 complete</small></div>
+ ${courses.map((c,i)=>`<button onclick="details(${i})" class="lesson">${tile(['Search','Drama','BookOpen'][i],['mint','','orange'][i])}<span><strong>${c}</strong><small>${['Finding information · 8 min','Understanding character · 12 min','Comparing viewpoints · 15 min'][i]}</small></span>
+ <span class="pill push ${i<count?'done':''}">${i<count?I('Check',15)+' Done':i===1?s.step?'Resume':'Up next':'Friday'}</span>${I('ChevronRight',16)}</button>`).join('')}</section></div>
+ <aside class="stack"><section class="card"><div class="line"><h2>Weekly progress</h2>${I('Target',22)}</div><div class="row space" style="gap:20px"><div class="ring" style="--arc:${count*120}deg"><b>${count} / 3</b></div><div><h3>${count===1?'One lesson':'Two lessons'} done</h3><p class="small">${3-count} more to finish this week</p></div></div><div class="rule"></div><div class="tag">${I('Highlighter')} Your reading goal</div><p>Explain what a quotation tells you about a character.</p></section>
+ ${mailCard()}
+ <section class="card"><div class="row"><span class="sig">${I('Waves',24)}</span><h3>Learning with Laura</h3></div><p>Ask for a clue as you read. You’ll try the last question on your own.</p></section></aside></div>`
+}
+
+

@@ -1,0 +1,300 @@
+
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English pilot · Teacher Hub Learn</title><style>*{box-sizing:border-box}body{margin:0;--bg:#0b111e;--bar:#101928;--panel:#151f31;--line:#2c3c54;--txt:#f7f9ff;--dim:#b4c4da;--blue:#91c9ff;--teal:#77e5c5;--amber:#ffd182;--soft:#1c2c44;background:var(--bg);color:var(--txt);font:16px/1.5 'Segoe UI',Arial,sans-serif;color-scheme:dark}
+body.light{--bg:#f3f6fc;--bar:#fff;--panel:white;--line:#d5dfed;--txt:#122443;--dim:#526782;--blue:#1354bd;--teal:#006c58;--amber:#94550d;--soft:#e9f1fd;color-scheme:light}
+button,input,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;font-size:14px;font-weight:600;padding:10px 14px;transition:background .15s}button:hover{background:var(--soft);color:var(--blue)}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #53abff;outline-offset:2px}svg{flex:none;vertical-align:middle}header{background:var(--bar);border-bottom:1px solid var(--line)}.wrap{max-width:1190px;width:92%;margin:auto}.row,nav,.brand,.identity,.line,.tag,summary{display:flex;align-items:center;gap:11px}.split,nav,.line{justify-content:space-between}nav{min-height:75px}.brand{font-size:18px;font-weight:700;letter-spacing:-.5px}.brand b{color:var(--blue);margin-left:-6px}.logo,.avatar,.tile,.sig{display:grid;place-items:center;flex:none}.logo{width:35px;height:35px;border-radius:11px;background:linear-gradient(150deg,#6bc7ff,#1260ed 78%);font:800 21px 'Segoe UI';color:white}.avatar{width:38px;height:38px;border-radius:50%;background:#234986;color:#d7edff;font-weight:700}.small,small,.tag{font-size:13px;color:var(--dim)}.tag{color:var(--blue);font-weight:600;gap:6px}.switch{background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--line);display:flex}.switch button{color:var(--dim);padding:7px 13px;font-size:13px}.switch .on{background:var(--soft);color:var(--blue);box-shadow:0 1px 4px #0002}.icon{padding:9px}.outline{border-color:var(--line);background:var(--soft)}main{padding:32px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3vw,39px);line-height:1.18;letter-spacing:-1.3px;margin:6px 0}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:17px}p{color:var(--dim)}.heading{margin-bottom:24px}.pill{background:var(--soft);padding:5px 10px;border-radius:8px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(300px,1fr);gap:22px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.card,.hero,.lesson{border:1px solid var(--line);border-radius:19px;background:var(--panel);padding:23px;min-width:0}.hero{position:relative;isolation:isolate;overflow:hidden;color:white;padding:30px;background:radial-gradient(ellipse at 74% 100%,#275b92,transparent 70%),linear-gradient(115deg,#172e59,#173d71 78%,#142c5c);border-color:#39649a}.stage{width:47%;height:100%;position:absolute;right:0;top:0;z-index:-1}.hero h2{font-size:clamp(26px,2.5vw,35px);line-height:1.14;letter-spacing:-1px;margin:15px 0 9px}.hero p{color:#deedff;max-width:54%}.eyebrow{font-size:12px;color:#a7d9ff;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}.hero .row{font-size:14px;color:#d3e8ff;margin:16px 0 23px;gap:8px}.primary,.primary:hover{background:#2465eb;color:#fff;font-size:15px;min-height:46px;padding:10px 19px}.primary:hover{background:#1956ce}.hero .primary{background:#f5faff;color:#103565}.hero .primary:hover{background:#d7eaff}
+.lesson{display:flex;width:100%;padding:16px 19px;justify-content:flex-start;gap:16px;text-align:left;margin-top:11px}.tile{width:55px;height:55px;border-radius:15px;position:relative;background:linear-gradient(135deg,#9f79ff,#6633a6);color:white}.tile:after{content:'✦';position:absolute;right:5px;top:0;color:#ffeaa1;font-size:15px}.tile:before{content:'';position:absolute;inset:5px;border-radius:50%;border:1px dashed #fff5}.tile.mint{background:linear-gradient(135deg,#23b9a5,#006263)}.tile.orange{background:linear-gradient(135deg,#ff9764,#a73957)}.lesson strong{font-size:17px;display:block}.lesson small{font-weight:400}.push{margin-left:auto}.done{color:var(--teal)}.attention{color:var(--amber)}.space{margin-top:16px}.section{margin-top:7px}.ring{width:90px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#61daba var(--arc),var(--soft) 0);padding:8px;flex:none}.ring b{display:grid;place-items:center;width:100%;height:100%;background:var(--panel);border-radius:50%;font-size:21px}.rule{border-top:1px solid var(--line);margin:19px 0}.card p{margin-top:9px}.sig{border-radius:12px;background:linear-gradient(140deg,#3880e4,#6940c9);width:40px;height:40px;color:white}.textbtn{color:var(--blue);padding:8px 0}.textbtn:hover{background:transparent;text-decoration:underline}footer{margin:22px 0;padding:15px 0;border-top:1px solid var(--line);color:var(--dim);font-size:13px}.lessonGrid{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:20px}.passage{font:20px/1.8 Georgia,serif}.passage p{color:var(--txt);margin:14px 0}.passage button{display:inline;text-align:left;padding:0 2px;font:inherit;border:0;border-radius:3px;text-decoration:underline dotted var(--blue);text-underline-offset:4px}.passage button:hover,mark,.picked{background:#ffe397!important;color:#30200b!important;border-radius:4px}.quote{border-left:3px solid var(--blue);padding:9px 14px;background:var(--soft);margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}.options button{width:100%;justify-content:flex-start;text-align:left;margin-top:9px;font-size:16px;padding:13px;border-color:var(--line)}.options button.active,button.active{background:var(--soft);border-color:var(--blue);color:var(--blue)}.steps{display:flex;gap:7px;margin:14px 0 22px}.steps span{height:6px;background:var(--line);border-radius:5px;flex:1}.steps .past{background:#55d7ba}.steps .now{background:#5188ff}.coach{padding:18px;border-radius:15px;background:var(--soft)}textarea,input{display:block;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:10px;width:100%}textarea{min-height:124px;resize:vertical;margin:14px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;align-items:center}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metrics button{display:block;text-align:left;padding:15px}.metrics strong{display:block;font-size:29px}.table{padding:6px 19px}.tableRow{display:grid;grid-template-columns:1.2fr 1.25fr 1fr 1.1fr 22px;width:100%;gap:10px;text-align:left;align-items:center;border-bottom:1px solid var(--line);padding:13px 5px;border-radius:0;font-size:15px;font-weight:400}.tableRow:last-child{border:none}.tableRow.heading{font-size:13px;color:var(--dim);margin:0}.table input{margin:10px 0;max-width:360px}dialog{color:var(--txt);background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:20px;width:min(94%,570px);max-height:90dvh}dialog::backdrop{background:#040a18aa;backdrop-filter:blur(4px)}dialog p{margin:12px 0;overflow-wrap:anywhere}.navItem{width:100%;justify-content:flex-start;margin-top:6px}#notice{color:var(--amber);margin-top:10px}.wide{width:100%}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.grid aside{grid-template-columns:1fr 1fr}.identity .who{display:none}.hero .stage{max-width:390px}.lessonGrid{grid-template-columns:1fr}.passage{font-size:18px}.tableRow{grid-template-columns:1.25fr 1fr 1fr 18px}.tableRow>:nth-child(4){display:none}}
+@media(max-width:700px){nav{flex-wrap:wrap;padding:12px 0}.switch{order:3;width:100%}.switch button{flex:1}.brand{font-size:16px;gap:8px}.brand b{margin-left:-3px}.identity{gap:4px}.identity .avatar{width:32px;height:32px}.logo{width:30px;height:30px}.grid aside{grid-template-columns:1fr}main{padding:18px 0}.card,.hero{padding:17px}.hero .stage{width:39%;height:140px;top:28px;right:-5px}.hero h2{font-size:25px;width:62%}.hero p{max-width:64%;font-size:14px}.hero .row{margin:14px 0}.hero .primary{width:100%}.lesson{gap:10px;padding:13px 10px}.lesson strong{font-size:15px}.lesson small{font-size:12px}.lesson .tile{width:41px;height:43px}.lesson .pill{padding:4px;font-size:11px}.lesson>svg{display:none}.heading{margin-bottom:16px}.metrics{grid-template-columns:1fr 1fr}.table{padding:8px}.tableRow{font-size:13px;grid-template-columns:1fr 1.15fr 1fr 14px;gap:4px}.tableRow .avatar{display:none}.tableRow .row{gap:0}.line{flex-wrap:wrap}footer{flex-wrap:wrap}.card h2{font-size:19px}.tag{font-size:12px}.lessonGrid{gap:12px}.passage p{margin:7px 0}.actions .primary{width:100%}.passage{line-height:1.6}.steps{margin:10px 0}.heading .pill{display:none}}
+.phoneTask{display:none}@media(max-width:960px){.phoneTask{display:block;padding:0 0 15px}.phoneTask a{font-size:14px;color:var(--blue)}.phoneTask h3{margin:3px 0}}
+
+#mailLabel:not(:empty){font-size:12px;color:var(--amber)}#mailLabel:empty{display:none}.identity .icon{gap:4px}
+.msg,.receipt,.latest{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.copy{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .outline{padding:8px 12px;color:var(--blue)}.receipt{margin:0;padding:10px 0}.tools{margin-bottom:18px;padding:16px 20px}.tools h2{display:flex;align-items:center;gap:10px}
+.latest{width:100%;justify-content:space-between;text-align:left;padding:12px 0 0;gap:16px;border-radius:0}
+.latest span:first-child{min-width:0}.latest strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}.latest .tag{flex:none}
+.audience{display:flex;gap:6px;flex-wrap:wrap}.audience button{padding:9px;flex:auto}.audience .active{color:var(--blue);border-color:var(--blue)}
+select{display:block;color:var(--txt);font:inherit;background:var(--bg);padding:10px;border:1px solid var(--line);width:100%;border-radius:10px;margin-top:6px}
+.people{display:grid;grid-template-columns:1fr 1fr;overflow:auto;max-height:180px;border:1px solid var(--line);border-radius:12px}
+.people label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;font-size:15px}.people label:hover{background:var(--soft)}.people input{width:18px;height:18px;accent-color:#2365e6}
+dialog{scrollbar-width:thin}dialog textarea{min-height:95px;margin:8px 0 14px}
+@media(max-width:550px){dialog{padding:16px}.tools{padding:13px}.tools .primary{min-height:40px;font-size:14px}.tools .row{width:100%;justify-content:space-between}.identity .icon{padding:6px}.brand{gap:5px;font-size:15px}.brand .icon{padding:4px}.audience button{font-size:13px;padding:8px 6px}.latest{gap:6px}.latest .tag{font-size:12px}.msg .line{gap:4px}.people label{font-size:13px}.identity .avatar{display:none}}
+</style></head><body>
+<header></header><main class="wrap"></main><dialog></dialog><template id="art"><svg class="stage" viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="velvet" x2=".95" y2=".3"><stop stop-color="#501647"/><stop offset=".34" stop-color="#eb5376"/><stop offset=".64" stop-color="#aa265a"/><stop offset="1" stop-color="#50153f"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#fd9c67"/><stop offset="1" stop-color="#722353"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff4be" stop-opacity=".77"/><stop offset="1" stop-color="#ffe897" stop-opacity=".07"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#fa9f43"/><stop offset=".35" stop-color="#ffefac"/><stop offset="1" stop-color="#df6a34"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#9777fc"/><stop offset="1" stop-color="#322475"/></radialGradient>
+<g id="drape"><path fill="url(#velvet)" d="M0 0H104Q92 97 28 128L51 230Q26 240 0 226Z"/><path fill="url(#velvet)" d="M0 0H73Q57 99 19 126L31 229Q12 237 0 224Z"/><path fill="url(#velvet)" d="M0 0H40Q48 54 6 130L11 229H0Z"/><path fill="none" stroke="#ffba6f" stroke-width="3" d="M0 136Q26 136 45 120M0 130Q27 129 42 116"/><path fill="#ffca7d" d="M39 121l5 32 8-3-10-31"/></g>
+<path id="star" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="#fff3b1"/>
+<g id="note"><ellipse rx="7" ry="5" transform="rotate(-28)"/><path d="M5 0V-26L19-18" stroke="currentColor" stroke-width="4" fill="none"/></g>
+</defs>
+<g transform="translate(38 14) rotate(-4 171 118)">
+<rect x="11" y="6" width="329" height="230" rx="32" fill="#070e32" opacity=".46"/>
+<rect x="6" y="0" width="329" height="231" rx="23" fill="url(#glow)"/>
+<path d="M12 208H332L360 239H-8Z" fill="url(#floor)"/>
+<path d="M36 210L12 237M85 210L72 237M133 210L128 237M210 210L217 237M255 210L274 237M310 210L338 237" stroke="#461539" stroke-opacity=".4" stroke-width="2"/>
+<path d="M-8 239H360V246H-8Z" fill="#461942"/>
+<g transform="translate(5 1)"><use href="#drape"/><use href="#drape" transform="translate(330 0) scale(-1 1)"/></g>
+<path d="M7 18Q50 89 119 32Q169 87 222 32Q289 86 334 18V10H7Z" fill="url(#velvet)" stroke="#fcab63" stroke-width="3"/>
+<rect x="-3" width="346" height="19" rx="7" fill="#681f54" stroke="#ffb977" stroke-width="2"/>
+<path d="M7 9H333" stroke="#fff5aa" stroke-width="7" stroke-dasharray=".1 16" stroke-linecap="round"/>
+<path fill="url(#beam)" d="M94 40L106 37L242 217H99Z M243 38L252 41L224 217H95Z"/>
+<ellipse cx="170" cy="217" rx="98" ry="14" fill="#ffe7a0" opacity=".75"/>
+<ellipse cx="176" cy="220" rx="36" ry="5" fill="#863f50" opacity=".5"/>
+<g stroke="#221c47" stroke-width="4" stroke-linecap="round">
+<path d="M170 151V215M150 218Q170 208 191 218" fill="none" stroke-width="7"/>
+<path d="M171 153V211" stroke="#d3cfff" stroke-width="2"/>
+<g transform="rotate(13 170 128)"><path d="M136 112V120A34 34 0 0 0 204 120V111" fill="none" stroke="#261d49" stroke-width="11"/>
+<path d="M136 111V120A34 34 0 0 0 204 120V111" fill="none" stroke="#ffc478" stroke-width="5"/>
+<rect x="145" y="73" width="50" height="70" rx="23" fill="url(#metal)"/>
+<path d="M155 92H185M153 101H187M153 110H187M155 119H185M163 129H177" stroke-width="5"/>
+<path d="M158 84Q168 76 179 82" stroke="#fff6c2" fill="none"/></g></g>
+<g color="#ffdf87" fill="#ffdf87"><use href="#note" transform="translate(108 139) rotate(-17)"/><use href="#note" transform="translate(245 106) rotate(15) scale(.9)"/></g>
+<use href="#star" x="119" y="83"/><use href="#star" x="224" y="154"/><use href="#star" x="78" y="183"/><use href="#star" x="271" y="65"/>
+<g fill="#ffe6ad"><circle cx="96" cy="96" r="2"/><circle cx="237" cy="170" r="3"/><circle cx="205" cy="64" r="2"/><circle cx="135" cy="166" r="2"/><circle cx="85" cy="151" r="3"/></g>
+</g></svg>
+</template>
+<script>
+const icons={"Home":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-home \"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path><polyline points=\"9 22 9 12 15 12 15 22\"></polyline></svg>","BookOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open \"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"></path><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"></path></svg>","ArrowRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right \"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search \"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path></svg>","Drama":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-drama \"><path d=\"M10 11h.01\"></path><path d=\"M14 6h.01\"></path><path d=\"M18 6h.01\"></path><path d=\"M6.5 13.1h.01\"></path><path d=\"M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3\"></path><path d=\"M17.4 9.9c-.8.8-2 .8-2.8 0\"></path><path d=\"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7\"></path><path d=\"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4\"></path></svg>","Check":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check \"><path d=\"M20 6 9 17l-5-5\"></path></svg>","ChevronRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right \"><path d=\"m9 18 6-6-6-6\"></path></svg>","Clock":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock \"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg>","Highlighter":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-highlighter \"><path d=\"m9 11-6 6v3h9l3-3\"></path><path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"></path></svg>","Waves":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-waves \"><path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path></svg>","Target":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-target \"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x \"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>","Map":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map \"><polygon points=\"3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21\"></polygon><line x1=\"9\" x2=\"9\" y1=\"3\" y2=\"18\"></line><line x1=\"15\" x2=\"15\" y1=\"6\" y2=\"21\"></line></svg>","RotateCcw":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate-ccw \"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg>","Menu":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu \"><line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"></line><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"></line><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"></line></svg>","Users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users \"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>","GraduationCap":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-graduation-cap \"><path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"></path><path d=\"M6 12v5c3 3 9 3 12 0v-5\"></path></svg>","Sun":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sun \"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg>","Moon":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-moon \"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path></svg>","ArrowLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left \"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>","CheckCircle2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check-circle2 \"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>","Lightbulb":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-lightbulb \"><path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path></svg>","Circle":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle \"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>","Mail":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mail \"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"></rect><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"></path></svg>","PenLine":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pen-line \"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>","ListChecks":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-checks \"><path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path></svg>"},I=(n,size=18)=>icons[n].replace('width="24"','width="'+size+'"').replace('height="24"','height="'+size+'"')
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const btn=(label,act,css='outline',icon='')=>`<button class="${css}" onclick="${act}">${icon?I(icon):''}${label}</button>`
+const next=(label,act)=>btn(label+' '+I('ArrowRight'),act,'primary')
+const tile=(icon,colour='')=>`<span class="tile ${colour}">${I(icon,26)}</span>`
+const title=(tag,h,sub)=>`<div class="heading"><div class="tag">${tag}</div><h1>${h}</h1><p>${sub}</p></div>`
+const names=['Alex G','Amira H','Ben T','Charlie L','Dylan J','Eli P','Freya N','Grace W','Harun B','Isla D','Jai R','Kai S','Leah M','Mina F','Noah V','Ola J','Ruby K','Zara C']
+const courses=['Finding the facts','The last audition','Two views of a bridge']
+const statuses=['All students','Completed','In progress','Not started']
+const group='26/27-GC-ENG-C3'
+
+const everyone=()=>names.map((_,i)=>i)
+function initialMail(){
+ return [{kind:1,ids:everyone(),body:'If you missed the lesson, start with Nell’s story. Bring one phrase you found interesting to our next class.',read:[1,2,4,5,6,8,9,10,13,14],when:'Earlier this week'}]
+}
+const inbox=()=>s.mail.filter(m=>m.ids.includes(0))
+const unread=()=>inbox().filter(m=>!m.read.includes(0)).length
+const audience=m=>[names[m.ids[0]],'Whole class','Selected students'][m.kind]
+const countRead=m=>m.read.length+' of '+m.ids.length+' read'
+const stamp=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+function studentMessage(m,dialog){
+ const seen=m.read.includes(0)
+ const label=['Personal message','Class message','Group message'][m.kind]
+ return `<div class="msg"><div class="line"><small>${label} · ${m.when}</small>${seen?'<span class="tag done">'+I('CheckCircle2',15)+' Read</span>':'<span class="tag attention">● Unread</span>'}</div>
+ <p class="copy">${esc(m.body)}</p>${seen?'':btn('Mark as read','markRead('+s.mail.indexOf(m)+','+dialog+')','outline space','Check')}</div>`
+}
+function mailCard(){
+ const m=inbox()[0]
+ return `<section class="card" id="mailCard"><div class="line"><div class="row"><span class="avatar">MT</span><h3>Mr Twist</h3></div>${btn('All messages ('+inbox().length+')','showInbox()','textbtn')}</div>${studentMessage(m,false)}</section>`
+}
+function showInbox(){
+ popup('Messages from Mr Twist',`<p class="small">${unread()} unread · Mr Twist can see which messages you mark as read.</p><div id="inbox">${inbox().map(m=>studentMessage(m,true)).join('')}</div>`)
+}
+function markRead(i,dialog){
+ const m=s.mail[i]
+ if(!m.ids.includes(0)||m.read.includes(0))return
+ m.read.push(0);m.time=stamp();save()
+ if($('#mailCard'))$('#mailCard').outerHTML=mailCard()
+ $('#mailLabel').textContent=unread()||''
+ if(dialog){
+  const scroll=$('dialog').scrollTop
+  showInbox();$('dialog').scrollTop=scroll
+ }
+}
+let mode=0,recipient=0,selection=new Set()
+function compose(i=0){
+ mode=0;recipient=i;selection=new Set([i])
+ popup('New message',`<div class="small">${group} · Preview only</div>
+ <div class="audience space">${['Individual','Whole class','Selected students'].map((label,i)=>btn(label,'selectMode('+i+')','outline')).join('')}</div>
+ <div id="recipients" class="space"></div>
+ <div class="line space"><label for="message"><strong>Message</strong></label><small id="length"></small></div>
+ <textarea id="message" rows="3" maxlength="500" placeholder="Write a message from Mr Twist…" oninput="updateSend()"></textarea>
+ <div class="line"><small>Only you can see this preview.</small><button class="primary" id="send" onclick="sendMessage()"></button></div>`)
+ selectMode(0);$('dialog').scrollTop=0
+}
+function selectMode(n){
+ mode=n
+ document.querySelectorAll('.audience button').forEach((el,i)=>{el.classList.toggle('active',n===i);el.setAttribute('aria-pressed',String(n===i))})
+ $('#recipients').innerHTML=n===0?`<label for="person">To</label><select id="person" onchange="recipient=Number(this.value);updateSend()">${names.map((v,i)=>`<option value="${i}" ${i===recipient?'selected':''}>${v}</option>`).join('')}</select>`:n===1?`<div class="coach">${I('Users')} All 18 students in ${group}</div>`:
+ `<div class="line"><strong id="selectedCount"></strong>${btn('Clear','pick(false)','textbtn')}</div>${btn('Select everyone who hasn’t finished','pick(true)','textbtn','ListChecks')}<div class="people">${records().map(r=>`<label><input type="checkbox" value="${r.i}" onchange="toggleStudent(this)" ${selection.has(r.i)?'checked':''}>${r.name}</label>`).join('')}</div>`
+ updateSend()
+}
+function toggleStudent(el){
+ if(el.checked)selection.add(+el.value)
+ else selection.delete(+el.value)
+ updateSend()
+}
+function pick(incomplete){selection=new Set(incomplete?records().filter(r=>r.status!==1).map(r=>r.i):[]);selectMode(2)}
+function recipients(){return mode===0?[recipient]:mode===1?everyone():[...selection]}
+function updateSend(){
+ const n=recipients().length,v=$('#message').value
+ if(mode===2)$('#selectedCount').textContent=n+' selected'
+ $('#send').disabled=!n||!v.trim()
+ $('#length').textContent=v.length+' / 500'
+ $('#send').textContent='Send to '+(mode===0?names[recipient]:n+(n===1?' student':' students'))
+}
+function sendMessage(){
+ const ids=recipients(),body=$('#message').value.trim()
+ if(!ids.length||!body)return
+ s.mail.unshift({ids,body,kind:mode,read:[],when:stamp()})
+ go('teacher');receipts(0,true)
+}
+function teacherTools(){
+ const m=s.mail[0]
+ return `<section class="card tools"><div class="line"><h2>${I('Mail',21)} Messages</h2><div class="row">${btn('Sent ('+s.mail.length+')','sent()','outline')}${btn('New message','compose()','primary','PenLine')}</div></div>
+ <button class="latest" onclick="receipts(0)"><span><small>Latest · ${audience(m)}</small><strong>${esc(m.body)}</strong></span><span class="tag">${countRead(m)} ${I('ChevronRight')}</span></button></section>`
+}
+function sent(){
+ popup('Sent messages',s.mail.map((m,i)=>`<button class="latest" onclick="receipts(${i})"><span><small>${audience(m)} · ${m.when}</small><strong>${esc(m.body)}</strong></span><span class="tag">${countRead(m)} ${I('ChevronRight')}</span></button>`).join(''))
+ $('dialog').scrollTop=0
+}
+function receipts(i,justSent=false){
+ const m=s.mail[i],alex=m.ids.includes(0)
+ popup(justSent?'Sent in preview':'Read receipts',`<div class="tag">${audience(m)} · ${m.when}</div><div class="quote">${esc(m.body)}</div>
+ <div class="line"><strong>${countRead(m)}</strong>${btn('All sent messages','sent()','textbtn')}</div>
+ <div class="steps"><span style="background:linear-gradient(to right,#55d7ba ${100*m.read.length/m.ids.length}%,var(--line) 0)"></span></div>
+ ${alex?btn('View as Alex',"go('home');showInbox()",'primary','GraduationCap'):'<small>Alex isn’t a recipient of this message.</small>'}
+ <p class="small">A read receipt appears when a student chooses “Mark as read”.</p>
+ ${m.ids.slice().sort((a,b)=>a-b).map(j=>`<div class="line receipt"><strong>${names[j]}</strong>${m.read.includes(j)?`<span class="tag done">${I('CheckCircle2',16)} Read${!j&&m.time?' · '+m.time:''}</span>`:'<span class="tag attention">Unread</span>'}</div>`).join('')}`)
+ $('dialog').scrollTop=0
+}
+
+
+
+const fresh=()=>({step:0,choice:-1,tries:[],quote:-1,draft:'',original:'',hints:[],solo:'',mail:initialMail(),rating:''})
+let s=fresh(),screen='home',filter=0
+try{s=JSON.parse(sessionStorage.englishDemo||'null')||s}catch{}
+if(!s.mail){
+ s.mail=initialMail()
+ if(s.note)s.mail.unshift({kind:0,ids:[0],body:s.note,read:[],when:'Earlier'})
+}
+function save(){try{sessionStorage.englishDemo=JSON.stringify(s)}catch{}}
+function set(k,v){s[k]=v;save()}
+function popup(title,body){
+ const d=$('dialog')
+ d.innerHTML=`<div class="line"><h2>${title}</h2>${btn(I('X'),"closeDialog()","icon")}</div>${body}`
+ d.querySelector('button').setAttribute('aria-label','Close')
+ if(!d.open)d.showModal()
+}
+function closeDialog(){$('dialog').close()}
+function menu(){
+ popup('Teacher Hub Learn',btn('Alex’s dashboard',"go('home')",'navItem','Home')+btn('The last audition',"go('lesson')",'navItem','BookOpen')+btn('Mr Twist’s class',"go('teacher')",'navItem','Users')+btn('Pilot roadmap','plan()','navItem','Map'))
+}
+function plan(){popup('Pilot roadmap',`<div class="rule"></div><h3>1 · Prepare the first unit</h3><p>Confirm the scheme of work with Mr Twist. Prepare the texts and questions manually, agree the answers and assign one reading lesson.</p><h3>2 · Try it with 18 students</h3><p>Let students resume at home. Show Mr Twist who started, who finished and how each learner answered independently. Check college Wi-Fi and simultaneous access before class.</p><h3>3 · Learn from the trial</h3><p>Review feedback and adjust the teaching. Add teacher editing and document uploads only when we know what would save Mr Twist time.</p>`)}
+function go(where){
+ closeDialog();screen=where;save()
+ const teacher=screen==='teacher'
+ $('header').innerHTML=`<nav class="wrap"><div class="brand"><button aria-label="Menu" class="icon" onclick="menu()">${I('Menu',21)}</button><span class="logo">T</span>Teacher Hub <b>Learn</b></div>
+ <div class="switch">${btn('Alex · Student',"go('home')",teacher?'':'on','GraduationCap')}${btn('Mr Twist · Teacher',"filter=0;go('teacher')",teacher?'on':'','Users')}</div>
+ <div class="identity">${teacher?'':`<button aria-label="Student messages" class="icon" onclick="showInbox()">${I("Mail",21)}<span id="mailLabel">${unread()||""}</span></button>`}<button aria-label="Switch theme" class="icon" onclick="document.body.classList.toggle('light');this.innerHTML=I(document.body.classList.contains('light')?'Moon':'Sun',21)">${I(document.body.classList.contains('light')?'Moon':'Sun',21)}</button><span class="avatar">${teacher?'MT':'A'}</span><div class="who"><strong>${teacher?'Mr Twist':'Alex'}</strong><div class="small">${teacher?'English':'Founder Member'}</div></div></div></nav>`
+ $('main').innerHTML=(teacher?teacherPage():where==='home'?dashboard():lesson())+`<footer class="line"><span>Interactive preview · Fictional class data</span><div class="row">${btn('Roadmap','plan()','textbtn','Map')}${btn('Reset preview','resetAsk()','textbtn','RotateCcw')}</div></footer>`
+ if(teacher)drawRows()
+ scrollTo(0,0)
+}
+function resetAsk(){popup('Reset the preview?',`<p>Clear Alex’s practice answers, help history and all mock messages and receipts in this preview?</p>${btn('Reset preview',"s=fresh();filter=0;go('home')",'primary')}`)}
+function details(i){
+ if(i===1)return go('lesson')
+ popup(courses[i],i===0?`<p class="done">${I('CheckCircle2')} Completed · 4 out of 5 correct</p><p>You found four details without help. Next time, check whether the question asks how long something took or when it happened.</p>${next('Open the next lesson',"go('lesson')")}`:`<p>Component 2 · Paired non-fiction</p><p>Compare a modern newspaper column with a letter about two new bridges. Look for what the writers value, and how you can tell.</p><p class="small">Planned for Friday. This preview includes the first interactive fiction lesson only.</p>`)
+}
+function dashboard(){
+ const complete=s.step===4,count=complete?2:1
+ const state=complete?'Review lesson':s.step||s.tries.length||s.choice>=0?'Continue lesson':'Start lesson'
+ return title('GCSE English Language','Welcome back, Alex',complete?'You’ve finished your reading practice. Check back for feedback from Mr Twist.':'Your next lesson is ready. Pick up where you left off, in class or at home.')+`
+ <div class="grid"><div class="stack"><section class="hero">${$('#art').innerHTML}<div class="eyebrow">${complete?'Completed':'Up next'} · Component 1</div><h2>The last audition</h2><p>Can you tell how Nell feels before she walks on stage? Find the clues in the story.</p><div class="row">${I('Clock',16)} 12 min &nbsp; · &nbsp; ${I('BookOpen',16)} Fiction</div>${next(state,"go('lesson')")}</section>
+ <section class="section"><div class="line"><h2>This week’s lessons</h2><small>${count} of 3 complete</small></div>
+ ${courses.map((c,i)=>`<button onclick="details(${i})" class="lesson">${tile(['Search','Drama','BookOpen'][i],['mint','','orange'][i])}<span><strong>${c}</strong><small>${['Finding information · 8 min','Understanding character · 12 min','Comparing viewpoints · 15 min'][i]}</small></span>
+ <span class="pill push ${i<count?'done':''}">${i<count?I('Check',15)+' Done':i===1?s.step?'Resume':'Up next':'Friday'}</span>${I('ChevronRight',16)}</button>`).join('')}</section></div>
+ <aside class="stack"><section class="card"><div class="line"><h2>Weekly progress</h2>${I('Target',22)}</div><div class="row space" style="gap:20px"><div class="ring" style="--arc:${count*120}deg"><b>${count} / 3</b></div><div><h3>${count===1?'One lesson':'Two lessons'} done</h3><p class="small">${3-count} more to finish this week</p></div></div><div class="rule"></div><div class="tag">${I('Highlighter')} Your reading goal</div><p>Explain what a quotation tells you about a character.</p></section>
+ ${mailCard()}
+ <section class="card"><div class="row"><span class="sig">${I('Waves',24)}</span><h3>Learning with Laura</h3></div><p>Ask for a clue as you read. You’ll try the last question on your own.</p></section></aside></div>`
+}
+
+
+
+
+const clues=['She folded the invitation along its crease, then opened it to check the time again.','This time the paper split along the fold.','A boy came out in tears.','Nell went down one step.','A bus for home was pulling up across the road.']
+const choices=['She’s certain she’ll get the part.','She’s nervous and might leave.','She’s annoyed with the pianist.']
+const hints=['Watch what Nell does when the bus arrives. What choice does she have?','Look for something Nell does more than once, or a movement towards the exit.','Start with “The word … suggests … because …”. Explain what you imagine Nell thinking.']
+const tasks=['Read for clues','Choose evidence','Explain your thinking','Try it on your own']
+function passage(){
+ if(s.step===3)return `<div class="tag">${I('BookOpen')} Fresh passage · Independent check</div><h2 class="space">The team sheet</h2><div class="passage"><p>Idris had checked the list twice before anyone else arrived. He stood back to let the others see.</p><p>When they cheered, he folded his hands behind his back so nobody would see his fingers shaking.</p></div>`
+ const q=i=>s.step===1?`<button aria-pressed="${s.quote===i}" class="${s.quote===i?'picked':''}" onclick="chooseQuote(${i})">${clues[i]}</button>`:s.step===2&&s.quote===i?`<mark>${clues[i]}</mark>`:clues[i]
+ return `<div class="line"><span class="tag">${I('BookOpen')} Fiction · Original practice text</span><small>Component 1</small></div>
+ <h2 class="space">The last audition</h2>${s.step===1?'<p class="tag">Tap an underlined sentence to select it.</p>':''}
+ <div class="passage"><p>At six, Nell was still outside the theatre. She had been there since half past five.</p><p>${q(0)} ${q(1)}</p><p>Beyond the doors a piano stumbled through the same four bars. It stopped. ${q(2)} His father hurried after him, carrying both their coats.</p><p>${q(3)} ${q(4)}</p><p>“Next!” The woman at the desk was already looking past her.</p><p>Nell put the two halves of the letter on the desk, side by side.</p><p>“I’ll be singing without the piano,” she said. “If that’s all right.”</p></div>`
+}
+function coach(message){
+ return `<div class="coach space"><div class="row"><span class="sig">${I('Waves',23)}</span><strong>Laura</strong><small>Sample guidance</small></div><p>${message}</p>${s.hints.includes(s.step)?`<p><b>Clue</b> · ${hints[s.step]}</p>`:btn('Give me a clue','hint()','textbtn','Lightbulb')}</div>`
+}
+function promptCard(){
+ const n=s.step
+ let body
+ if(!n)body=`<h2>How does Nell feel just before she’s called?</h2><div class="options">${choices.map((v,i)=>btn(v,'selectChoice('+i+')',s.choice===i?'active':'',s.choice===i?'CheckCircle2':'Circle')).join('')}</div>`+coach('Read to the end of the scene. Choose the answer you can best support with evidence.')
+ if(n===1)body=`<h2>Which line shows Nell’s hesitation?</h2><p>Select one underlined sentence in the story.</p><div class="quote">${s.quote<0?'Your chosen line will appear here.':esc(clues[s.quote])}</div>`+coach('You spotted that Nell might leave. Now find a detail about Nell herself to back that up.')
+ if(n===2)body=`<h2>How does this detail show Nell is nervous?</h2><div class="quote">${esc(clues[s.quote])}</div><label for="answer">${s.original?'Improve your answer if you’d like':'Explain in your own words'}</label><textarea id="answer" oninput="set('draft',this.value)" maxlength="1200" placeholder="I think Nell…">${esc(s.draft)}</textarea>`+coach(s.original?['What does “again” suggest about how often she’s checked the time?','How many times might Nell have folded the paper for it to split?','Whose feelings does this line describe?','Why might the writer show just one step instead of Nell running away?','What does the bus offer Nell?'][s.quote]:'Choose one word or action. What does it tell you that the word “nervous” alone doesn’t?')
+ if(n===3)body=`<h2>What impression do you get of Idris?</h2><p>Use a detail from the new passage and explain how it creates that impression.</p><div class="rule"></div><label for="answer">Your independent answer</label><textarea id="answer" maxlength="1200" oninput="set('solo',this.value)" placeholder="Write your answer here…">${esc(s.solo)}</textarea><p class="small">No hints this time. Mr Twist will see this answer alongside your practice.</p>`
+ return `<div class="tag">Step ${n+1} of 4 · ${tasks[n]}</div><div class="steps">${tasks.map((_,i)=>`<span class="${i<n?'past':i===n?'now':''}"></span>`).join('')}</div>${body}<div id="notice" role="status"></div><div class="actions">${next(['Check answer','Use this evidence',s.original?'Try the next passage':'Get Laura’s feedback','Finish lesson'][n],'advance()')}</div>`
+}
+function lesson(){
+ if(s.step===4)return title('GCSE English Language · Component 1','Lesson complete, Alex','The last audition · 4 of 4 steps complete')+`<div class="grid"><section class="card"><h2>Your reading practice</h2>${evidence()}<p>Mr Twist can now review your independent answer.</p></section><aside class="stack"><section class="card"><h2>How did you find it?</h2><div class="actions">${['Tricky','About right','Easy'].map((x,i)=>btn(x,'rate('+i+')',s.rating===x?'active':'outline')).join('')}</div><p class="small">${s.rating?'Thanks. Your feedback is in the teacher view.':'Optional · visible to Mr Twist'}</p></section>${next('Back to dashboard',"go('home')")}${btn('Preview Mr Twist’s view',"filter=0;go('teacher');review(0)")}</aside></div>`
+ return `<div class="line heading">${btn('Dashboard',"go('home')",'textbtn','ArrowLeft')}<span class="small">GCSE English Language · Understanding character</span></div><div class="phoneTask"><small>Step ${s.step+1} of 4 · ${tasks[s.step]}</small><h3>${['How does Nell feel just before she’s called?','Tap the line that shows Nell’s hesitation.','How does the highlighted detail show Nell is nervous?','What impression do you get of Idris?'][s.step]}</h3><a href="#questions">Go to question ↓</a></div><div class="lessonGrid"><section class="card" id="passage">${passage()}</section><section class="card" id="questions">${promptCard()}</section></div>`
+}
+function rate(i){set('rating',['Tricky','About right','Easy'][i]);go('lesson')}
+function refreshQuestion(){save();$('#questions').innerHTML=promptCard()}
+function hint(){if(!s.hints.includes(s.step))s.hints.push(s.step);refreshQuestion()}
+function selectChoice(i){s.choice=i;refreshQuestion()}
+function chooseQuote(i){s.quote=i;$('#passage').innerHTML=passage();refreshQuestion();$('#questions').scrollIntoView({block:'nearest'})}
+function advance(){
+ const warn=m=>$('#notice').textContent=m
+ if(!s.step){
+  if(s.choice<0)return warn('Choose an answer first.')
+  s.tries.push(s.choice);save()
+  if(s.choice!==1)return warn(s.choice===0?'She does go in eventually. Look again at what she does just before she hears “Next!”.':'The piano stumbles, but does Nell react to it? Look at the steps and the bus.')
+ }else if(s.step===1){
+  if(s.quote<0)return warn('Pick a sentence from the passage first.')
+  if([2,4].includes(s.quote))return warn('That helps set the scene. Try a line about something Nell does herself.')
+ }else if(s.step===2){
+  if(!s.draft.trim())return warn('Write a short explanation first.')
+  if(!s.original){s.original=s.draft;refreshQuestion();return}
+ }else if(!s.solo.trim())return warn('Have a go at explaining one detail first.')
+ s.step++;go('lesson')
+}
+function evidence(){
+ return `<div class="rule"></div><h3>First choice</h3><p>${esc(choices[s.tries[0]])||'No answer checked yet.'} ${s.tries.length>1?'· '+s.tries.length+' attempts':''}</p>${s.step>=2?`<h3 class="space">Selected evidence</h3><div class="quote">${esc(clues[s.quote])}</div>`:''}
+ ${s.original?`<h3 class="space">First explanation</h3><div class="quote">${esc(s.original)}</div>${s.step>=3&&s.draft!==s.original?`<h3>Revised explanation</h3><div class="quote">${esc(s.draft)}</div>`:''}`:''}
+ <h3 class="space">Support used</h3><p>${s.hints.length?'Clues for '+s.hints.map(i=>tasks[i].toLowerCase()).join(', '):'No clues requested'}${s.original?' · Laura’s follow-up shown':''}</p>
+ <h3 class="space">Independent check · The team sheet</h3>${s.step===4?`<div class="quote">${esc(s.solo)}</div>`:'<p>Awaiting submission</p>'}`
+}
+
+
+
+
+const samples=['He wants to look calm, but hiding his shaking hands gives away his nerves.','He’s excited. His hands are shaking.','He hides his hands so nobody knows how much the result matters to him.','He feels nervous about what the others might think.']
+function records(){return names.map((name,i)=>{
+ const n=i===0?s.step:i<10?4:i<15?1+i%3:0
+ const status=n===4?1:n||(!i&&(s.choice>=0||s.tries.length))?2:3
+ const hints=i===0?s.hints.length:status===3?0:i%3
+ return {name,n,status,hints,i}
+})}
+function teacherPage(){
+ const all=records()
+ return title(group+' · GCSE English Language','Class progress','The last audition · Component 1 · Understanding character')+`<div class="metrics">${statuses.map((label,i)=>btn(`<strong>${i?all.filter(r=>r.status===i).length:18}</strong>${label}`,'filter='+i+';go(\'teacher\')','card '+(filter===i?'active ':'')+(i===1?'done':i===3?'attention':''))).join('')}</div>
+ ${teacherTools()}<section class="card table"><div class="line"><input type="search" id="search" aria-label="Search students" placeholder="Search 18 students" oninput="drawRows()"><small id="found"></small></div><div class="tableRow heading"><span>Student</span><span>Lesson status</span><span>Steps done</span><span>Clues used</span><span></span></div><div id="rows"></div></section><p class="small space">Completion shows work submitted. Open an answer to judge understanding.</p>`
+}
+function drawRows(){
+ const list=records().filter(r=>(!filter||r.status===filter)&&r.name.toLowerCase().includes($('#search').value.trim().toLowerCase()))
+ $('#found').textContent=list.length+' of 18 students'
+ $('#rows').innerHTML=list.map(r=>btn(`<span class="row"><span class="avatar">${r.name[0]}</span><strong>${r.name}</strong></span><span class="${r.status===1?'done':r.status===3?'attention':''}">${statuses[r.status]}</span><span>${r.n} / 4</span><span>${r.status===3?'—':r.hints}</span>${I('ChevronRight')}`,'review('+r.i+')','tableRow')).join('')||'<p class="space">No matches in this group.</p>'
+}
+function review(i){
+ const r=records()[i]
+ let body=`<div class="tag">The last audition · ${statuses[r.status]} · ${r.n} / 4</div>`
+ if(!i)body+=evidence()+`<p>Lesson feedback · ${s.rating||'None yet'}</p>`
+ else body+=`<p>${r.status===3?'No activity on this lesson yet.':r.status===2?'Next step · '+tasks[r.n]:'Independent answer · The team sheet'}</p>${r.status===1?`<div class="quote">${samples[i%4]}</div>`:''}<p>${r.status===3?'':r.hints+' clues used'}</p><p class="small">Illustrative record. Switch to Alex for the interactive walkthrough.</p>`
+ body+=btn('Message '+r.name,'compose('+i+')','primary','Mail')
+ popup(r.name,body)
+}
+go('home')
+</script></body></html>
+

@@ -1,0 +1,93 @@
+
+const everyone=()=>names.map((_,i)=>i)
+function initialMail(){
+ return [{kind:1,ids:everyone(),body:'If you missed the lesson, start with Nell’s story. Bring one phrase you found interesting to our next class.',read:[1,2,4,5,6,8,9,10,13,14],when:'Earlier this week'}]
+}
+const inbox=()=>s.mail.filter(m=>m.ids.includes(0))
+const unread=()=>inbox().filter(m=>!m.read.includes(0)).length
+const audience=m=>[names[m.ids[0]],'Whole class','Selected students'][m.kind]
+const countRead=m=>m.read.length+' of '+m.ids.length+' read'
+const stamp=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+function studentMessage(m,dialog){
+ const seen=m.read.includes(0)
+ const label=['Personal message','Class message','Group message'][m.kind]
+ return `<div class="msg"><div class="line"><small>${label} · ${m.when}</small>${seen?'<span class="tag done">'+I('CheckCircle2',15)+' Read</span>':'<span class="tag attention">● Unread</span>'}</div>
+ <p class="copy">${esc(m.body)}</p>${seen?'':btn('Mark as read','markRead('+s.mail.indexOf(m)+','+dialog+')','outline space','Check')}</div>`
+}
+function mailCard(){
+ const m=inbox()[0]
+ return `<section class="card" id="mailCard"><div class="line"><div class="row"><span class="avatar">MT</span><h3>Mr Twist</h3></div>${btn('All messages ('+inbox().length+')','showInbox()','textbtn')}</div>${studentMessage(m,false)}</section>`
+}
+function showInbox(){
+ popup('Messages from Mr Twist',`<p class="small">${unread()} unread · Mr Twist can see which messages you mark as read.</p><div id="inbox">${inbox().map(m=>studentMessage(m,true)).join('')}</div>`)
+}
+function markRead(i,dialog){
+ const m=s.mail[i]
+ if(!m.ids.includes(0)||m.read.includes(0))return
+ m.read.push(0);m.time=stamp();save()
+ if($('#mailCard'))$('#mailCard').outerHTML=mailCard()
+ $('#mailLabel').textContent=unread()||''
+ if(dialog){
+  const scroll=$('dialog').scrollTop
+  showInbox();$('dialog').scrollTop=scroll
+ }
+}
+let mode=0,recipient=0,selection=new Set()
+function compose(i=0){
+ mode=0;recipient=i;selection=new Set([i])
+ popup('New message',`<div class="small">${group} · Preview only</div>
+ <div class="audience space">${['Individual','Whole class','Selected students'].map((label,i)=>btn(label,'selectMode('+i+')','outline')).join('')}</div>
+ <div id="recipients" class="space"></div>
+ <div class="line space"><label for="message"><strong>Message</strong></label><small id="length"></small></div>
+ <textarea id="message" rows="3" maxlength="500" placeholder="Write a message from Mr Twist…" oninput="updateSend()"></textarea>
+ <div class="line"><small>Only you can see this preview.</small><button class="primary" id="send" onclick="sendMessage()"></button></div>`)
+ selectMode(0);$('dialog').scrollTop=0
+}
+function selectMode(n){
+ mode=n
+ document.querySelectorAll('.audience button').forEach((el,i)=>{el.classList.toggle('active',n===i);el.setAttribute('aria-pressed',String(n===i))})
+ $('#recipients').innerHTML=n===0?`<label for="person">To</label><select id="person" onchange="recipient=Number(this.value);updateSend()">${names.map((v,i)=>`<option value="${i}" ${i===recipient?'selected':''}>${v}</option>`).join('')}</select>`:n===1?`<div class="coach">${I('Users')} All 18 students in ${group}</div>`:
+ `<div class="line"><strong id="selectedCount"></strong>${btn('Clear','pick(false)','textbtn')}</div>${btn('Select everyone who hasn’t finished','pick(true)','textbtn','ListChecks')}<div class="people">${records().map(r=>`<label><input type="checkbox" value="${r.i}" onchange="toggleStudent(this)" ${selection.has(r.i)?'checked':''}>${r.name}</label>`).join('')}</div>`
+ updateSend()
+}
+function toggleStudent(el){
+ if(el.checked)selection.add(+el.value)
+ else selection.delete(+el.value)
+ updateSend()
+}
+function pick(incomplete){selection=new Set(incomplete?records().filter(r=>r.status!==1).map(r=>r.i):[]);selectMode(2)}
+function recipients(){return mode===0?[recipient]:mode===1?everyone():[...selection]}
+function updateSend(){
+ const n=recipients().length,v=$('#message').value
+ if(mode===2)$('#selectedCount').textContent=n+' selected'
+ $('#send').disabled=!n||!v.trim()
+ $('#length').textContent=v.length+' / 500'
+ $('#send').textContent='Send to '+(mode===0?names[recipient]:n+(n===1?' student':' students'))
+}
+function sendMessage(){
+ const ids=recipients(),body=$('#message').value.trim()
+ if(!ids.length||!body)return
+ s.mail.unshift({ids,body,kind:mode,read:[],when:stamp()})
+ go('teacher');receipts(0,true)
+}
+function teacherTools(){
+ const m=s.mail[0]
+ return `<section class="card tools"><div class="line"><h2>${I('Mail',21)} Messages</h2><div class="row">${btn('Sent ('+s.mail.length+')','sent()','outline')}${btn('New message','compose()','primary','PenLine')}</div></div>
+ <button class="latest" onclick="receipts(0)"><span><small>Latest · ${audience(m)}</small><strong>${esc(m.body)}</strong></span><span class="tag">${countRead(m)} ${I('ChevronRight')}</span></button></section>`
+}
+function sent(){
+ popup('Sent messages',s.mail.map((m,i)=>`<button class="latest" onclick="receipts(${i})"><span><small>${audience(m)} · ${m.when}</small><strong>${esc(m.body)}</strong></span><span class="tag">${countRead(m)} ${I('ChevronRight')}</span></button>`).join(''))
+ $('dialog').scrollTop=0
+}
+function receipts(i,justSent=false){
+ const m=s.mail[i],alex=m.ids.includes(0)
+ popup(justSent?'Sent in preview':'Read receipts',`<div class="tag">${audience(m)} · ${m.when}</div><div class="quote">${esc(m.body)}</div>
+ <div class="line"><strong>${countRead(m)}</strong>${btn('All sent messages','sent()','textbtn')}</div>
+ <div class="steps"><span style="background:linear-gradient(to right,#55d7ba ${100*m.read.length/m.ids.length}%,var(--line) 0)"></span></div>
+ ${alex?btn('View as Alex',"go('home');showInbox()",'primary','GraduationCap'):'<small>Alex isn’t a recipient of this message.</small>'}
+ <p class="small">A read receipt appears when a student chooses “Mark as read”.</p>
+ ${m.ids.slice().sort((a,b)=>a-b).map(j=>`<div class="line receipt"><strong>${names[j]}</strong>${m.read.includes(j)?`<span class="tag done">${I('CheckCircle2',16)} Read${!j&&m.time?' · '+m.time:''}</span>`:'<span class="tag attention">Unread</span>'}</div>`).join('')}`)
+ $('dialog').scrollTop=0
+}
+
+

@@ -1,0 +1,29 @@
+
+const samples=['He wants to look calm, but hiding his shaking hands gives away his nerves.','He’s excited. His hands are shaking.','He hides his hands so nobody knows how much the result matters to him.','He feels nervous about what the others might think.']
+function records(){return names.map((name,i)=>{
+ const n=i===0?s.step:i<10?4:i<15?1+i%3:0
+ const status=n===4?1:n||(!i&&(s.choice>=0||s.tries.length))?2:3
+ const hints=i===0?s.hints.length:status===3?0:i%3
+ return {name,n,status,hints,i}
+})}
+function teacherPage(){
+ const all=records()
+ return title(group+' · GCSE English Language','Class progress','The last audition · Component 1 · Understanding character')+`<div class="metrics">${statuses.map((label,i)=>btn(`<strong>${i?all.filter(r=>r.status===i).length:18}</strong>${label}`,'filter='+i+';go(\'teacher\')','card '+(filter===i?'active ':'')+(i===1?'done':i===3?'attention':''))).join('')}</div>
+ ${teacherTools()}<section class="card table"><div class="line"><input type="search" id="search" aria-label="Search students" placeholder="Search 18 students" oninput="drawRows()"><small id="found"></small></div><div class="tableRow heading"><span>Student</span><span>Lesson status</span><span>Steps done</span><span>Clues used</span><span></span></div><div id="rows"></div></section><p class="small space">Completion shows work submitted. Open an answer to judge understanding.</p>`
+}
+function drawRows(){
+ const list=records().filter(r=>(!filter||r.status===filter)&&r.name.toLowerCase().includes($('#search').value.trim().toLowerCase()))
+ $('#found').textContent=list.length+' of 18 students'
+ $('#rows').innerHTML=list.map(r=>btn(`<span class="row"><span class="avatar">${r.name[0]}</span><strong>${r.name}</strong></span><span class="${r.status===1?'done':r.status===3?'attention':''}">${statuses[r.status]}</span><span>${r.n} / 4</span><span>${r.status===3?'—':r.hints}</span>${I('ChevronRight')}`,'review('+r.i+')','tableRow')).join('')||'<p class="space">No matches in this group.</p>'
+}
+function review(i){
+ const r=records()[i]
+ let body=`<div class="tag">The last audition · ${statuses[r.status]} · ${r.n} / 4</div>`
+ if(!i)body+=evidence()+`<p>Lesson feedback · ${s.rating||'None yet'}</p>`
+ else body+=`<p>${r.status===3?'No activity on this lesson yet.':r.status===2?'Next step · '+tasks[r.n]:'Independent answer · The team sheet'}</p>${r.status===1?`<div class="quote">${samples[i%4]}</div>`:''}<p>${r.status===3?'':r.hints+' clues used'}</p><p class="small">Illustrative record. Switch to Alex for the interactive walkthrough.</p>`
+ body+=btn('Message '+r.name,'compose('+i+')','primary','Mail')
+ popup(r.name,body)
+}
+go('home')
+</script></body></html>
+

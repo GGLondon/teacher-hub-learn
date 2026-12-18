@@ -1,0 +1,101 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Laura’s voices · Teacher Hub Learn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111d;color:#f5f8fe;font:16px/1.5 "Segoe UI",sans-serif}
+header{background:#101928;border-bottom:1px solid #263750}main,header div{width:min(1040px,92%);margin:auto}
+header div,.row,button{display:flex;align-items:center;gap:12px}header div{min-height:68px;font-weight:700}
+i{font:800 20px/36px Arial;background:linear-gradient(140deg,#5dcaff,#1957ec);width:36px;text-align:center;border-radius:12px}
+small{font-size:13px;color:#93caff;font-weight:600}header small{margin-left:auto}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 10px}
+p{color:#c4d2e6;margin:0 0 14px}main{padding:34px 0}
+section{display:grid;grid-template-columns:1fr 1.08fr;gap:22px;align-items:start;margin-top:23px}
+article,button{border-radius:17px;background:#151f30;border:1px solid #2b3d55;color:inherit}
+article{padding:23px}h2{font-size:20px;margin:0 0 11px;letter-spacing:-.4px}
+button{padding:13px 16px;width:100%;font:inherit;cursor:pointer;text-align:left;margin-bottom:9px}
+button:hover{border-color:#7ab8ff}button[aria-pressed=true]{background:linear-gradient(110deg,#19335e,#1b496c);border-color:#5aaeff}
+button span{display:grid}button strong{font-size:18px}button em{margin-left:auto;font:600 14px "Segoe UI",sans-serif;color:#acd8ff}
+button svg{width:45px;height:45px;border-radius:13px;background:linear-gradient(135deg,var(--a),var(--b));padding:9px}
+.player{background:linear-gradient(120deg,#172f51,#1d3b60);margin-top:15px;padding:16px}
+audio{display:block;width:100%;height:41px;margin-top:10px}#status{color:#93f3d3;font-size:14px}
+#all{justify-content:center;text-align:center;margin-top:12px;background:#2763dd;font-weight:650;padding:11px}
+.note{font-size:13px;color:#b3c2db;margin:8px 4px}article b{color:#83ecd0}article p:last-child{margin:0}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding-top:22px}header small{font-size:11px}button{padding:10px 13px}article{padding:18px}}
+</style></head><body>
+<header><div><i>T</i>Teacher Hub Learn <small>Private preview</small></div></header>
+<main><h1>Choose Laura’s voice</h1><p>Compare the same welcome in five voices. Listen for the accent, pace and warmth.</p>
+<section><div><div id="choices"></div>
+<article class="player"><div class="row"><strong id="name">Lorena</strong><span id="status" role="status">Ready to play</span></div>
+<audio controls preload="metadata" src="/lorena.mp3"></audio></article>
+<button id="all">▶ Play all five</button>
+<p class="note">Lorena is your original ElevenLabs recording. Each new OpenAI sample uses paid credit and may take a moment. Replays use saved audio until the local server restarts.</p>
+</div><article><small>GCSE English Language</small><h2>Welcome to Learn</h2><!--welcome--></article></section></main>
+<script>
+const voices=['Lorena','Marin','Coral','Sage','Shimmer']
+const colours=['#16bba7,#096468','#5591ff,#2341b5','#fc8c55,#aa385b','#75bf5c,#14736b','#b17df7,#6734ba']
+const audio=document.querySelector('audio'),choices=document.querySelector('#choices'),all=document.querySelector('#all')
+const label=document.querySelector('#name'),statusText=document.querySelector('#status')
+const samples=['/lorena.mp3'],requests=[]
+let active=0,serial=0,sequence=false,waiting=false
+function setSequence(value){
+ sequence=value
+ all.textContent=value?'■ Stop playing all':'▶ Play all five'
+}
+function draw(){
+ Array.from(choices.children).forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',String(active===i))
+  btn.querySelector('em').textContent=active===i&&waiting?'Preparing…':active===i&&!audio.paused?'Ⅱ Pause':'▶ Play'
+ })
+}
+voices.forEach((name,i)=>{
+ const btn=document.createElement('button')
+ const [a,b]=colours[i].split(',')
+ btn.style.setProperty('--a',a);btn.style.setProperty('--b',b)
+ btn.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 12v4 M8 7v14 M14 3v22 M20 9v10 M26 12v4" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>'+name+'</strong><small>'+(i===0?'ElevenLabs · Original welcome':i===1?'OpenAI · Current tutor':'OpenAI · Southern England')+'</small></span><em></em>'
+ btn.onclick=()=>{
+  if(active===i&&waiting)return
+  setSequence(false)
+  if(active===i&&!audio.paused){audio.pause();return}
+  play(i,false)
+ }
+ choices.append(btn)
+})
+async function load(i){
+ const res=await fetch('/'+voices[i].toLowerCase(),{method:'POST',headers:{'X-Preview':'listen'}})
+ if(!res.ok)throw Error(await res.text())
+ return samples[i]=URL.createObjectURL(await res.blob())
+}
+async function play(i,restart){
+ const id=++serial
+ if(active!==i||restart||!audio.hasAttribute('src')){
+  audio.pause();audio.removeAttribute('src');audio.load()
+ }
+ active=i;label.textContent=voices[i];waiting=!samples[i]
+ statusText.textContent=waiting?'Preparing the recording…':'Ready'
+ draw()
+ try{
+  if(!samples[i])await (requests[i]??=load(i).finally(()=>requests[i]=null))
+  if(id!==serial)return
+  waiting=false
+  if(!audio.hasAttribute('src'))audio.src=samples[i]
+  await audio.play()
+ }catch(e){
+  if(id!==serial)return
+  waiting=false;setSequence(false)
+  statusText.textContent=e.name==='NotAllowedError'?'Press play on the audio bar.':e.message
+  draw()
+ }
+}
+audio.onplaying=()=>{statusText.textContent='Playing';draw()}
+audio.onpause=()=>{if(!waiting&&!audio.ended)statusText.textContent='Paused';draw()}
+audio.onended=()=>{
+ if(sequence&&active<voices.length-1)return play(active+1,true)
+ setSequence(false);statusText.textContent='Finished';draw()
+}
+all.onclick=()=>{
+ if(sequence){
+  ++serial;waiting=false;audio.pause();setSequence(false);statusText.textContent='Stopped';draw()
+ }else{setSequence(true);play(0,true)}
+}
+draw()
+</script></body></html>
